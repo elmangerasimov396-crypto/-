@@ -1,6 +1,6 @@
-/* Единое оформление задания 4: страница входа, панель администратора
-   и кабинет пользователя используют одни и те же цвета, карточки,
-   кнопки, поля ввода, сообщения и таблицу. */
+/* Единое оформление задания 4 — наоборот к прошлой версии: фон страницы
+   белый, карточка синяя, а там, где раньше был синий на белом, теперь
+   белый на синем (логотип, заголовки, главная кнопка, шапка таблицы). */
 * { box-sizing: border-box; }
 
 body { position: relative; }
@@ -15,9 +15,9 @@ body {
   font-family: "Segoe UI", Tahoma, Arial, sans-serif;
   color: #0f172a;
   background:
-    radial-gradient(900px 500px at 15% -10%, rgba(37, 99, 235, .28), transparent 60%),
-    radial-gradient(800px 500px at 95% 0%, rgba(124, 58, 237, .20), transparent 55%),
-    linear-gradient(135deg, #dbeafe 0%, #eef2ff 45%, #f8fafc 100%);
+    radial-gradient(900px 500px at 15% -10%, rgba(37, 99, 235, .10), transparent 60%),
+    radial-gradient(800px 500px at 95% 0%, rgba(124, 58, 237, .08), transparent 55%),
+    linear-gradient(135deg, #ffffff 0%, #ffffff 55%, #eff6ff 100%);
   background-attachment: fixed;
 }
 
@@ -35,11 +35,12 @@ body {
   animation: cardIn .45s ease both;
   width: 100%;
   max-width: 470px;
-  background: #ffffff;
-  border: 1px solid rgba(148, 163, 184, .35);
-  border-top: 6px solid #2563eb;
+  background: linear-gradient(150deg, #2563eb 0%, #1d4ed8 45%, #1e3a8a 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-top: 6px solid #ffffff;
   border-radius: 20px;
-  box-shadow: 0 24px 60px rgba(15, 23, 42, .18), 0 4px 14px rgba(15, 23, 42, .08);
+  box-shadow: 0 24px 60px rgba(30, 58, 138, .38), 0 4px 14px rgba(15, 23, 42, .18);
   padding: 30px 32px 24px;
 }
 .card.wide { max-width: 1020px; }
@@ -61,24 +62,17 @@ body {
   border-radius: 16px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
-  color: #fff;
+  background: #ffffff;
+  color: #1d4ed8;
   font-weight: 800;
   font-size: 19px;
   letter-spacing: .5px;
-  box-shadow: 0 10px 22px rgba(37, 99, 235, .35), inset 0 1px 0 rgba(255,255,255,.35);
+  box-shadow: 0 10px 22px rgba(2, 6, 23, .35), inset 0 1px 0 rgba(255,255,255,.8);
 }
-h1 { margin: 0; font-size: 23px; line-height: 1.2; color: #1e3a8a; }
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  .card h1 {
-    background: linear-gradient(90deg, #1e3a8a, #2563eb 55%, #7c3aed);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-.subtitle { margin: 3px 0 0; color: #64748b; font-size: 13px; }
-h2 { margin: 0 0 4px; font-size: 21px; color: #0f172a; }
+h1 { margin: 0; font-size: 23px; line-height: 1.2; color: #ffffff; }
+.card h1 { color: #ffffff; }
+.subtitle { margin: 3px 0 0; color: #bfdbfe; font-size: 13px; }
+h2 { margin: 0 0 4px; font-size: 21px; color: #ffffff; }
 
 .field { display: block; margin-bottom: 15px; }
 .field span {
@@ -87,18 +81,18 @@ h2 { margin: 0 0 4px; font-size: 21px; color: #0f172a; }
   font-size: 13px;
   font-weight: 700;
   letter-spacing: .02em;
-  color: #334155;
+  color: #dbeafe;
 }
 input, select {
   width: 100%;
   padding: 12px 13px;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid #bfdbfe;
   border-radius: 12px;
   font-size: 14px;
   font-family: inherit;
   color: #0f172a;
   outline: none;
-  background: #f8fafc;
+  background: #ffffff;
   transition: border-color .15s, box-shadow .15s, background .15s;
 }
 input::placeholder { color: #94a3b8; }
@@ -106,7 +100,7 @@ input:hover, select:hover { border-color: #93c5fd; }
 input:focus, select:focus {
   border-color: #2563eb;
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, .16);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .4);
 }
 
 .btn {
@@ -121,30 +115,32 @@ input:focus, select:focus {
 }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible, .tile:focus-visible, .link:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, .45);
+  outline: 3px solid rgba(255, 255, 255, .9);
   outline-offset: 2px;
 }
 .btn.primary {
   width: 100%;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8 55%, #6d28d9);
-  color: #fff;
-  box-shadow: 0 10px 20px rgba(37, 99, 235, .28);
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 10px 20px rgba(2, 6, 23, .32);
 }
 .btn.primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #1d4ed8, #6d28d9);
-  box-shadow: 0 12px 24px rgba(124, 58, 237, .34);
+  background: #dbeafe;
+  color: #1e40af;
+  box-shadow: 0 12px 24px rgba(2, 6, 23, .4);
 }
 .btn.primary:disabled {
-  background: #cbd5e1;
+  background: rgba(255, 255, 255, .45);
+  color: #1e3a8a;
   box-shadow: none;
   cursor: not-allowed;
 }
 .btn.secondary {
-  background: #ffffff;
-  border: 1.5px solid #cbd5e1;
-  color: #1e293b;
+  background: rgba(255, 255, 255, .14);
+  border: 1.5px solid rgba(255, 255, 255, .55);
+  color: #ffffff;
 }
-.btn.secondary:hover { background: #eef2ff; border-color: #93c5fd; }
+.btn.secondary:hover { background: rgba(255, 255, 255, .26); border-color: #ffffff; }
 .btn.small { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
 .btn.danger { background: #fee2e2; color: #991b1b; }
 .btn.danger:hover { background: #fecaca; }
@@ -155,9 +151,9 @@ input:focus, select:focus {
 .captcha {
   margin: 6px 0 16px;
   padding: 14px;
-  border: 1.5px dashed #93c5fd;
+  border: 1.5px dashed #bfdbfe;
   border-radius: 16px;
-  background: linear-gradient(180deg, #eff6ff, #f8fafc);
+  background: rgba(255, 255, 255, .13);
 }
 .captcha-head {
   display: flex;
@@ -166,8 +162,8 @@ input:focus, select:focus {
   align-items: baseline;
   margin-bottom: 12px;
 }
-.captcha-head span:first-child { font-size: 13px; font-weight: 700; color: #1e3a8a; }
-.hint { font-size: 11px; color: #64748b; text-align: right; }
+.captcha-head span:first-child { font-size: 13px; font-weight: 700; color: #ffffff; }
+.hint { font-size: 11px; color: #bfdbfe; text-align: right; }
 .puzzle {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -212,12 +208,12 @@ input:focus, select:focus {
 .footer-note {
   margin: 16px 0 0;
   padding-top: 12px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid rgba(255, 255, 255, .28);
   font-size: 12px;
-  color: #64748b;
+  color: #bfdbfe;
   line-height: 1.55;
 }
-.footer-note b { color: #1d4ed8; }
+.footer-note b { color: #ffffff; }
 
 /* Панель администратора */
 .topbar {
@@ -228,17 +224,17 @@ input:focus, select:focus {
   flex-wrap: wrap;
   margin-bottom: 20px;
   padding-bottom: 16px;
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: 2px solid rgba(255, 255, 255, .3);
 }
 .topbar .brand { margin-bottom: 0; }
-.topbar .user { font-size: 13px; color: #475569; }
+.topbar .user { font-size: 13px; color: #dbeafe; }
 .topbar > .user {
-  background: #eef2ff;
-  border: 1px solid #c7d2fe;
+  background: #ffffff;
+  border: 1px solid #ffffff;
   border-radius: 999px;
   padding: 7px 13px;
   font-weight: 600;
-  color: #3730a3;
+  color: #1d4ed8;
   white-space: nowrap;
 }
 .row {
@@ -256,17 +252,18 @@ table {
   border-spacing: 0;
   font-size: 13px;
   margin-top: 14px;
-  border: 1px solid #e2e8f0;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, .3);
   border-radius: 14px;
   overflow: hidden;
 }
-th, td { padding: 10px 11px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: middle; }
+th, td { padding: 10px 11px; border-bottom: 1px solid rgba(255, 255, 255, .18); text-align: left; vertical-align: middle; }
 tbody tr:last-child td { border-bottom: 0; }
 tbody tr { transition: background .12s; }
-tbody tr:hover { background: #f8fafc; }
+tbody tr:hover { background: rgba(255, 255, 255, .12); }
 th {
-  background: linear-gradient(90deg, #1e3a8a, #2563eb 55%, #7c3aed);
-  color: #ffffff;
+  background: #ffffff;
+  color: #1d4ed8;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: .05em;
@@ -280,19 +277,20 @@ th {
   letter-spacing: .02em;
   white-space: nowrap;
 }
-.badge.admin { background: #dbeafe; color: #1e40af; }
-.badge.user { background: #e2e8f0; color: #334155; }
+.badge.admin { background: #ffffff; color: #1d4ed8; }
+.badge.user { background: rgba(255, 255, 255, .18); color: #ffffff; }
 .badge.ok { background: #dcfce7; color: #166534; }
 .badge.blocked { background: #fee2e2; color: #991b1b; }
 .actions { display: flex; gap: 6px; flex-wrap: wrap; }
-.link { color: #2563eb; text-decoration: none; font-weight: 700; }
-.link:hover { text-decoration: underline; }
+.link { color: #bfdbfe; text-decoration: none; font-weight: 700; }
+.link:hover { color: #ffffff; text-decoration: underline; }
 
 /* Кабинет пользователя: приветствие оформлено плашкой */
 #greeting {
-  background: linear-gradient(135deg, #eff6ff, #eef2ff);
-  border: 1px solid #bfdbfe;
-  border-left: 5px solid #2563eb;
+  background: rgba(255, 255, 255, .14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-left: 5px solid #ffffff;
   border-radius: 14px;
   padding: 13px 15px;
 }

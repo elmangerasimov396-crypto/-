@@ -380,7 +380,141 @@ const HOME_PAGE = `<!DOCTYPE html>
 </body>
 </html>`;
 
+// Страница списка заметок для браузера: тот же /api/notes, но когда клиент
+// просит HTML (открыли адрес в браузере), показываем список в виде
+// оформленного JSON — ключи синим, строки розовым, числа зелёным, тексты
+// заметок настоящие из базы. Для программ (fetch, Postman, curl) ответ
+// остаётся прежним JSON — там Accept не содержит text/html.
+const NOTES_CSS = `
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #111827; background: #ffffff; }
+    .topbar {
+      position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px;
+      padding: 12px 20px; background: rgba(255,255,255,.94); border-bottom: 1px solid #e5e7eb;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .method { background: #059669; color: #fff; font-weight: 800; font-size: 12px; letter-spacing: .05em; border-radius: 7px; padding: 4px 10px; }
+    .path { font-family: Consolas, monospace; font-weight: 700; color: #111827; font-size: 15px; }
+    .count { margin-left: auto; color: #6b7280; font-size: 13px; white-space: nowrap; }
+    .toolbar {
+      display: flex; align-items: center; gap: 22px; padding: 10px 20px 0;
+      border-bottom: 1px solid #eef0f3; font-size: 13.5px; color: #4b5563;
+    }
+    .toolbar .tab { padding-bottom: 9px; }
+    .toolbar .tab.active { color: #2563eb; font-weight: 800; border-bottom: 2px solid #2563eb; margin-bottom: -1px; }
+    .toolbar .back { margin-left: auto; color: #2563eb; font-weight: 700; text-decoration: none; padding-bottom: 8px; }
+    .toolbar .back:hover { text-decoration: underline; }
+    main { max-width: 1020px; margin: 0 auto; padding: 6px 20px 42px; }
+    .note { padding: 15px 2px 13px; border-bottom: 1px solid #e5e7eb; }
+    .note-head { display: flex; align-items: baseline; gap: 8px; font-family: Consolas, monospace; font-size: 14px; }
+    .idx { color: #1d4ed8; font-weight: 800; }
+    .brace { color: #6b7280; }
+    .note-id { margin-left: auto; font-size: 12px; color: #9ca3af; }
+    .row {
+      display: grid; grid-template-columns: 182px 1fr; gap: 14px;
+      padding: 3px 0 3px 28px; font-family: Consolas, monospace; font-size: 14.5px; line-height: 1.55;
+    }
+    .k { color: #1d4ed8; font-weight: 700; }
+    .v.str { color: #c2255c; overflow-wrap: anywhere; }
+    .v.num { color: #087f23; font-weight: 700; }
+    .note-foot { padding-left: 28px; color: #6b7280; font-family: Consolas, monospace; font-size: 14px; }
+    .empty { text-align: center; padding: 72px 0; color: #6b7280; }
+    .empty-code { font-family: Consolas, monospace; font-size: 36px; color: #111827; }
+    @media (max-width: 640px) {
+      .row { grid-template-columns: 1fr; gap: 1px; padding-left: 14px; }
+      .toolbar { gap: 14px; font-size: 12.5px; }
+    }
+`;
+
+const ERROR_CSS = `
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #ffffff; color: #111827;
+    }
+    .card { text-align: center; max-width: 520px; }
+    .status { font-size: 56px; font-weight: 900; color: #dc2626; line-height: 1; }
+    .msg { color: #374151; font-size: 15px; }
+    pre {
+      text-align: left; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 12px;
+      padding: 13px 16px; overflow-x: auto; font-family: Consolas, monospace; font-size: 13px; color: #be123c;
+    }
+    a { color: #2563eb; font-weight: 700; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+`;
+
+function wantsHtml(req) {
+  return String(req.headers.accept || '').includes('text/html');
+}
+
+function escHtml(value) {
+  return String(value === null || value === undefined ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function sendHtmlError(res, status, message) {
+  res.writeHead(status, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'Access-Control-Allow-Origin': '*',
+  });
+  return res.end(`<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${status} — ошибка API</title>
+  <style>${ERROR_CSS}</style>
+</head>
+<body>
+  <main class="card">
+    <div class="status">${status}</div>
+    <p class="msg">Сервис заметок не выполнил запрос</p>
+    <pre>${escHtml(JSON.stringify({ error: message }))}</pre>
+    <a href="/">На главную страницу сервиса</a>
+  </main>
+</body>
+</html>`);
+}
+
+function renderNotesHtml(notes) {
+  const rows = notes.map((note, i) => `
+      <section class="note">
+        <div class="note-head"><span class="idx">${i}:</span><span class="brace">{</span><span class="note-id">id ${escHtml(note.id)}</span></div>
+        <div class="row"><span class="k">id</span><span class="v num">${escHtml(note.id)}</span></div>
+        <div class="row"><span class="k">title_user</span><span class="v str">${escHtml(JSON.stringify(note.title_user))}</span></div>
+        <div class="row"><span class="k">content</span><span class="v str">${escHtml(JSON.stringify(note.content))}</span></div>
+        <div class="row"><span class="k">formatted_date</span><span class="v str">${escHtml(JSON.stringify(note.formatted_date))}</span></div>
+        <div class="note-foot">}</div>
+      </section>`).join('');
+  const list = notes.length
+    ? rows
+    : `<div class="empty"><div class="empty-code">[]</div><p>Ничего не найдено</p></div>`;
+  return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GET /api/notes — заметки</title>
+  <style>${NOTES_CSS}</style>
+</head>
+<body>
+  <header class="topbar">
+    <span class="method">GET</span><span class="path">/api/notes</span>
+    <span class="count">всего: ${notes.length}</span>
+  </header>
+  <div class="toolbar">
+    <span class="tab active">JSON</span><span class="tab">Необработанные данные</span><span class="tab">Заголовки</span>
+    <a class="back" href="/">На главную</a>
+  </div>
+  <main>${list}
+  </main>
+</body>
+</html>`;
+}
+
 const notesServer = http.createServer((req, res) => {
+  let browserHtml = false;
   try {
     if (req.method === 'OPTIONS') {
       res.writeHead(204, {
@@ -392,6 +526,7 @@ const notesServer = http.createServer((req, res) => {
     }
 
     const url = new URL(req.url, 'http://localhost');
+    browserHtml = wantsHtml(req);
 
     if (url.pathname === '/' && req.method === 'GET') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -417,17 +552,31 @@ const notesServer = http.createServer((req, res) => {
     const onlyId = intParam(url.searchParams.get('id'));
     const maxRows = intParam(url.searchParams.get('limit'));
     if (Number.isNaN(onlyId)) {
-      return sendJson(res, 400, { error: 'Параметр id указан неверно: ожидается положительное целое число' });
+      return browserHtml
+        ? sendHtmlError(res, 400, 'Параметр id указан неверно: ожидается положительное целое число')
+        : sendJson(res, 400, { error: 'Параметр id указан неверно: ожидается положительное целое число' });
     }
     if (Number.isNaN(maxRows)) {
-      return sendJson(res, 400, { error: 'Параметр limit указан неверно: ожидается положительное целое число' });
+      return browserHtml
+        ? sendHtmlError(res, 400, 'Параметр limit указан неверно: ожидается положительное целое число')
+        : sendJson(res, 400, { error: 'Параметр limit указан неверно: ожидается положительное целое число' });
     }
 
     const notes = fetchNotes(onlyId, maxRows === null ? 100 : maxRows);
+    if (browserHtml) {
+      res.writeHead(200, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Access-Control-Allow-Origin': '*',
+      });
+      return res.end(renderNotesHtml(notes));
+    }
     return sendJson(res, 200, notes);
   } catch (error) {
     console.error(error);
-    return sendJson(res, 500, { error: 'Ошибка подключения к базе данных' });
+    return browserHtml
+      ? sendHtmlError(res, 500, 'Ошибка подключения к базе данных')
+      : sendJson(res, 500, { error: 'Ошибка подключения к базе данных' });
   }
 });
 
