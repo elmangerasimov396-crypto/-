@@ -140,10 +140,16 @@ def build_svg():
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS_W}" height="{CANVAS_TOP}" '
         f'viewBox="0 0 {CANVAS_W} {CANVAS_TOP}">',
+        f'<defs><linearGradient id="topStrip" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/>'
+        f'</linearGradient></defs>',
         f'<rect width="{CANVAS_W}" height="{CANVAS_TOP}" fill="#ffffff"/>',
-        f'<text x="30" y="26" font-family="Segoe UI, Arial" font-size="24" '
+        # Верхняя градиентная полоса и подчёркивание заголовка — фирменный акцент.
+        f'<rect x="0" y="0" width="{CANVAS_W}" height="10" fill="url(#topStrip)"/>',
+        f'<text x="30" y="34" font-family="Segoe UI, Arial" font-size="24" '
         f'font-weight="700" fill="#0f172a">{esc(TITLE_MAIN)}</text>',
-        f'<text x="30" y="48" font-family="Segoe UI, Arial" font-size="12" '
+        f'<rect x="30" y="42" width="120" height="4" rx="2" fill="#2563eb"/>',
+        f'<text x="30" y="62" font-family="Segoe UI, Arial" font-size="12" '
         f'fill="#475569">{esc(TITLE_SUB)}</text>',
     ]
     # Линии связей рисуем первыми: блоки перекроют их концы у рамок.
@@ -201,6 +207,10 @@ def build_svg():
                  f'font-size="10.5" fill="{FK_GREEN}">FK — внешний ключ</text>')
     parts.append(f'<text x="{lx + 10}" y="{ly + 50}" font-family="Segoe UI, Arial" '
                  f'font-size="10" fill="#475569">Серые пунктирные линии — связи по единицам измерения.</text>')
+    # Подвал справа внизу (там нет связей и блоков) — как подвал в docx.
+    parts.append(f'<text x="{CANVAS_W - 30}" y="{CANVAS_TOP - 14}" font-family="Segoe UI, Arial" '
+                 f'font-size="10.5" fill="#94a3b8" text-anchor="end">'
+                 f'КИМ 09.02.07-5-2027 · вариант БУ · ПМ.02 (ИТС-31)</text>')
     parts.append("</svg>")
     return "\n".join(parts)
 

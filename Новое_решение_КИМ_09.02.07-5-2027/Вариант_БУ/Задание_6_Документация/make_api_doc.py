@@ -1,15 +1,18 @@
 # -*- coding: utf-8 -*-
 """Сборка Документация_API.docx из шаблона «Шаблон_Приложение_3.docx».
 
-Шаблон (заголовки, таблицы, шрифты) не перекраивается: скрипт только
-заполняет ячейки таблиц и добавляет примеры после таблиц, как принято
-в самом шаблоне. Запуск:  python make_api_doc.py
+Структура шаблона (заголовки, таблицы) сохраняется: скрипт заполняет
+ячейки таблиц, добавляет примеры после таблиц и оформляет документ
+единым дизайном — синие шапки таблиц, заливки заголовков и блоков
+кода, подвал. Запуск:  python make_api_doc.py
 """
 import os
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.shared import Cm, Pt
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt, RGBColor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "Шаблон_Приложение_3.docx")
@@ -160,6 +163,74 @@ put_text(doc,
          "проверки ветки 500. Без него сервер отвечает этим же кодом при реальной неисправности "
          "базы данных или непредвиденном исключении.",
          size=10.5, after=4, before=6)
+
+
+# --- Единый дизайн документа (поверх шаблона, тексты не меняются) ---
+def _shade_paragraph(paragraph, fill):
+    pPr = paragraph._p.get_or_add_pPr()
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear"); shd.set(qn("w:color"), "auto"); shd.set(qn("w:fill"), fill)
+    pPr.append(shd)
+
+
+def _shade_cell(cell, fill):
+    tcPr = cell._tc.get_or_add_tcPr()
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear"); shd.set(qn("w:color"), "auto"); shd.set(qn("w:fill"), fill)
+    tcPr.append(shd)
+
+
+def _paint(paragraph, color, bold=None):
+    for run in paragraph.runs:
+        run.font.color.rgb = color
+        if bold is not None:
+            run.bold = bold
+
+
+def apply_design(document):
+    navy, blue, grey, white = (RGBColor(0x1F, 0x38, 0x64), RGBColor(0x25, 0x63, 0xEB),
+                               RGBColor(0x64, 0x74, 0x8B), RGBColor(0xFF, 0xFF, 0xFF))
+    _shade_paragraph(document.paragraphs[0], "EAF1FF")
+    _paint(document.paragraphs[0], navy, bold=True)
+    # Шапки таблиц: тёмно-синяя заливка и белый текст; строки — попеременно.
+    for row in document.tables[0].rows[1:2]:
+        for cell in row.cells:
+            _shade_cell(cell, "1D4ED8")
+            for para in cell.paragraphs:
+                _paint(para, white, bold=True)
+    for cell in document.tables[0].rows[0].cells:
+        label = cell.paragraphs[0].text.strip()
+        _shade_cell(cell, "1D4ED8" if label == "Базовый URL" else "EAF1FF")
+        for para in cell.paragraphs:
+            _paint(para, white if label == "Базовый URL" else blue, bold=True)
+    for i, row in enumerate(document.tables[1].rows):
+        for cell in row.cells:
+            if i == 0:
+                _shade_cell(cell, "1D4ED8")
+                for para in cell.paragraphs:
+                    _paint(para, white, bold=True)
+            elif i % 2 == 0:
+                _shade_cell(cell, "F2F7FF")
+    for para in document.paragraphs:
+        text = para.text.strip()
+        if text == "Коды ответов HTTP":
+            _paint(para, blue, bold=True); para.paragraph_format.space_after = Pt(6)
+        elif text == "Примеры запросов и ответов":
+            _paint(para, navy, bold=True); _shade_paragraph(para, "EAF1FF")
+        elif text.startswith("Пример "):
+            _paint(para, blue, bold=True); _shade_paragraph(para, "EFF6FF")
+        elif text.startswith("Сервис из задания 5"):
+            _paint(para, grey)
+        elif para.runs and para.runs[0].font.name == "Consolas":
+            _shade_paragraph(para, "F1F5F9")
+    for section in document.sections:
+        footer_p = section.footer.paragraphs[0]
+        footer_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run = footer_p.add_run("КИМ 09.02.07-5-2027 · вариант БУ · ПМ.02 (ИТС-31)")
+        run.font.name = "Times New Roman"; run.font.size = Pt(9); run.font.color.rgb = grey
+
+
+apply_design(doc)
 
 doc.save(RESULT)
 print("СОЗДАНО:", RESULT, os.path.getsize(RESULT))

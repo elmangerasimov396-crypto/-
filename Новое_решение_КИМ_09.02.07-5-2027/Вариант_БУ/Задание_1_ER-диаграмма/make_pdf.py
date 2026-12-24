@@ -61,13 +61,21 @@ LEGEND_LINE = HexColor("#cbd5e1")
 pdf = canvas.Canvas(PDF_OUT, pagesize=landscape(A3))
 pdf.setTitle("ER-диаграмма — КИМ 09.02.07-5-2027")
 
+# Верхняя полоса-градиент (две половины) и подчёркивание — как в HTML-версии.
+pdf.setFillColor(HexColor("#2563eb"))
+pdf.rect(0, PAGE_H - S(10), PAGE_W / 2, S(10), stroke=0, fill=1)
+pdf.setFillColor(HexColor("#7c3aed"))
+pdf.rect(PAGE_W / 2, PAGE_H - S(10), PAGE_W / 2, S(10), stroke=0, fill=1)
+
 # Заголовки
 pdf.setFillColor(c)
 pdf.setFont(SANS_B, S(24))
-pdf.drawString(X(30), Y(18), er.TITLE_MAIN)
+pdf.drawString(X(30), Y(26), er.TITLE_MAIN)
+pdf.setFillColor(HexColor("#2563eb"))
+pdf.roundRect(X(30), Y(42), S(120), S(4), S(2), stroke=0, fill=1)
 pdf.setFillColor(GREY)
 pdf.setFont(SANS, S(12))
-pdf.drawString(X(30), Y(40), er.TITLE_SUB)
+pdf.drawString(X(30), Y(54), er.TITLE_SUB)
 
 # Линии связей (под блоками)
 for _label, (color, dash), pts in er.ROUTES:
@@ -148,6 +156,12 @@ pdf.drawString(X(lx + 150), Y(ly + 32), "FK — внешний ключ")
 pdf.setFillColor(GREY)
 pdf.setFont(SANS, S(10))
 pdf.drawString(X(lx + 10), Y(ly + 48), "Серые пунктирные линии — связи по единицам измерения.")
+
+# Подвал справа внизу.
+pdf.setFillColor(HexColor("#94a3b8"))
+pdf.setFont(SANS, S(10.5))
+pdf.drawRightString(X(er.CANVAS_W - 30), Y(er.CANVAS_TOP - 22),
+                    "КИМ 09.02.07-5-2027 · вариант БУ · ПМ.02 (ИТС-31)")
 
 pdf.showPage()
 pdf.save()
