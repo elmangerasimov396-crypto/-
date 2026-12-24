@@ -25,10 +25,10 @@ def set_cell(cell, text, bold=False, size=10.5):
         if i > 0:
             p.add_run().add_break()
         run = p.add_run(line)
-        run.font.name = "Calibri"
+        run.font.name = "Cambria" if bold else "Calibri"
         run.font.size = Pt(size)
         run.bold = bold
-        run.font.color.rgb = RGBColor(0x06, 0x5F, 0x46) if bold else RGBColor(0x11, 0x18, 0x27)
+        run.font.color.rgb = RGBColor(0x43, 0x38, 0xCA) if bold else RGBColor(0x1E, 0x29, 0x3B)
     p.paragraph_format.space_after = Pt(2)
 
 
@@ -43,10 +43,10 @@ def add_text(doc, text, bold=False, size=12, align="justify", after=4, before=0,
         "justify": WD_ALIGN_PARAGRAPH.JUSTIFY,
     }[align]
     r = p.add_run(text)
-    r.font.name = font
+    r.font.name = ("Cambria" if bold else font)
     r.font.size = Pt(size)
     r.bold = bold
-    r.font.color.rgb = RGBColor(0x06, 0x5F, 0x46) if bold else RGBColor(0x11, 0x18, 0x27)
+    r.font.color.rgb = RGBColor(0x43, 0x38, 0xCA) if bold else RGBColor(0x1E, 0x29, 0x3B)
     return p
 
 
@@ -58,12 +58,12 @@ def add_code(doc, text):
     r = p.add_run(text)
     r.font.name = "Courier New"
     r.font.size = Pt(9)
-    r.font.color.rgb = RGBColor(0x1F, 0x29, 0x37)
+    r.font.color.rgb = RGBColor(0x1E, 0x29, 0x3B)
     _pPr = p._p.get_or_add_pPr()
     _shd = OxmlElement("w:shd")
     _shd.set(qn("w:val"), "clear")
     _shd.set(qn("w:color"), "auto")
-    _shd.set(qn("w:fill"), "F3F4F6")
+    _shd.set(qn("w:fill"), "EEF2FF")
     _pPr.append(_shd)
 
 
@@ -73,9 +73,9 @@ doc = Document(TPL)
 for _para in doc.paragraphs:
     for _run in _para.runs:
         if _run.font.name == "Times New Roman":
-            _run.font.name = "Calibri"
+            _run.font.name = "Cambria" if _run.bold else "Calibri"
         _run.font.color.rgb = (
-            RGBColor(0x06, 0x5F, 0x46) if _run.bold else RGBColor(0x11, 0x18, 0x27)
+            RGBColor(0x43, 0x38, 0xCA) if _run.bold else RGBColor(0x1E, 0x29, 0x3B)
         )
 
 # Заголовок
@@ -84,7 +84,7 @@ for r in list(p0.runs):
     r._element.getparent().remove(r._element)
 run = p0.add_run("Документация API сервиса заметок")
 run.bold = True
-run.font.name = "Calibri"
+run.font.name = "Cambria"
 run.font.size = Pt(16)
 p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
@@ -209,7 +209,7 @@ def _shade(cell, hex_color):
 
 for _t in (t0, t1):
     for _ci, _cell in enumerate(_t.rows[0].cells):
-        _shade(_cell, "0F766E")
+        _shade(_cell, "4F46E5")
         for _para in _cell.paragraphs:
             for _run in _para.runs:
                 _run.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
@@ -217,7 +217,7 @@ for _t in (t0, t1):
         if _ri == 0:
             continue
         for _cell in _row.cells:
-            _shade(_cell, "ECFDF5" if _ri % 2 == 0 else "FFFFFF")
+            _shade(_cell, "EEF2FF" if _ri % 2 == 0 else "FFFFFF")
 
 doc.save(OUT)
 print("СОЗДАНО:", OUT, os.path.getsize(OUT))

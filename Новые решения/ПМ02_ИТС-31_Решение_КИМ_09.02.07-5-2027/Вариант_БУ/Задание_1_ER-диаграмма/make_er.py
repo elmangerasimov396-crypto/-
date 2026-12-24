@@ -9,61 +9,15 @@ OUT = os.path.join(BASE, "ER-диаграмма.html")
 W, H = 1660, 1080
 DY = 70
 
+# Раскладка v2: справочники и заказы слева, номенклатура/цены/спецификация
+# в центре, производство справа, единицы измерения — сверху справа.
 entities = {
-    "units": dict(
-        title="units — единицы измерения",
-        x=30,
-        y=30,
-        w=300,
-        fields=[("id", "INTEGER", "PK"), ("name", "TEXT", "")],
-    ),
-    "items": dict(
-        title="items — номенклатура",
-        x=30,
-        y=180,
-        w=330,
-        fields=[
-            ("id", "INTEGER", "PK"),
-            ("code", "TEXT", ""),
-            ("name", "TEXT", ""),
-            ("item_type", "TEXT", ""),
-            ("unit_id", "INTEGER", "FK"),
-            ("production_code", "TEXT", ""),
-        ],
-    ),
-    "prices": dict(
-        title="prices — цены",
-        x=30,
-        y=500,
-        w=300,
-        fields=[
-            ("id", "INTEGER", "PK"),
-            ("item_id", "INTEGER", "FK"),
-            ("price", "REAL", ""),
-            ("currency", "TEXT", ""),
-            ("valid_from", "TEXT", ""),
-        ],
-    ),
-    "spec": dict(
-        title="product_specifications — спецификация",
-        x=410,
-        y=30,
-        w=370,
-        fields=[
-            ("id", "INTEGER", "PK"),
-            ("product_id", "INTEGER", "FK"),
-            ("line_type", "TEXT", ""),
-            ("component_id", "INTEGER", "FK"),
-            ("quantity", "REAL", ""),
-            ("unit_id", "INTEGER", "FK"),
-            ("norm_time", "REAL", ""),
-        ],
-    ),
     "counterparties": dict(
         title="counterparties — контрагенты",
-        x=410,
-        y=360,
+        x=30,
+        y=30,
         w=350,
+        group="ref",
         fields=[
             ("id", "INTEGER", "PK"),
             ("external_id", "TEXT", ""),
@@ -76,9 +30,10 @@ entities = {
     ),
     "customer_orders": dict(
         title="customer_orders — заказы покупателей",
-        x=410,
-        y=690,
+        x=30,
+        y=320,
         w=350,
+        group="orders",
         fields=[
             ("id", "INTEGER", "PK"),
             ("number", "TEXT", ""),
@@ -88,11 +43,73 @@ entities = {
             ("total_amount", "REAL", ""),
         ],
     ),
+    "customer_order_items": dict(
+        title="customer_order_items — позиции заказа",
+        x=30,
+        y=590,
+        w=350,
+        group="orders",
+        fields=[
+            ("id", "INTEGER", "PK"),
+            ("order_id", "INTEGER", "FK"),
+            ("item_id", "INTEGER", "FK"),
+            ("quantity", "REAL", ""),
+            ("price", "REAL", ""),
+            ("discount", "REAL", ""),
+            ("amount", "REAL", ""),
+        ],
+    ),
+    "items": dict(
+        title="items — номенклатура",
+        x=460,
+        y=30,
+        w=330,
+        group="ref",
+        fields=[
+            ("id", "INTEGER", "PK"),
+            ("code", "TEXT", ""),
+            ("name", "TEXT", ""),
+            ("item_type", "TEXT", ""),
+            ("unit_id", "INTEGER", "FK"),
+            ("production_code", "TEXT", ""),
+        ],
+    ),
+    "prices": dict(
+        title="prices — цены",
+        x=460,
+        y=300,
+        w=300,
+        group="ref",
+        fields=[
+            ("id", "INTEGER", "PK"),
+            ("item_id", "INTEGER", "FK"),
+            ("price", "REAL", ""),
+            ("currency", "TEXT", ""),
+            ("valid_from", "TEXT", ""),
+        ],
+    ),
+    "spec": dict(
+        title="product_specifications — спецификация",
+        x=460,
+        y=540,
+        w=370,
+        group="spec",
+        fields=[
+            ("id", "INTEGER", "PK"),
+            ("product_id", "INTEGER", "FK"),
+            ("line_type", "TEXT", ""),
+            ("component_id", "INTEGER", "FK"),
+            ("quantity", "REAL", ""),
+            ("unit_id", "INTEGER", "FK"),
+            ("norm_time", "REAL", ""),
+        ],
+    ),
     "production_orders": dict(
         title="production_orders — заказы на производство",
-        x=830,
+        x=910,
         y=30,
         w=360,
+        group="prod",
         fields=[
             ("id", "INTEGER", "PK"),
             ("number", "TEXT", ""),
@@ -105,9 +122,10 @@ entities = {
     ),
     "production_order_materials": dict(
         title="production_order_materials — потребность в материалах",
-        x=830,
-        y=340,
+        x=910,
+        y=330,
         w=360,
+        group="prod",
         fields=[
             ("id", "INTEGER", "PK"),
             ("production_order_id", "INTEGER", "FK"),
@@ -118,9 +136,10 @@ entities = {
     ),
     "production_order_operations": dict(
         title="production_order_operations — операции",
-        x=830,
-        y=600,
+        x=910,
+        y=570,
         w=360,
+        group="prod",
         fields=[
             ("id", "INTEGER", "PK"),
             ("production_order_id", "INTEGER", "FK"),
@@ -129,20 +148,13 @@ entities = {
             ("unit_id", "INTEGER", "FK"),
         ],
     ),
-    "customer_order_items": dict(
-        title="customer_order_items — позиции заказа",
-        x=1260,
-        y=690,
-        w=350,
-        fields=[
-            ("id", "INTEGER", "PK"),
-            ("order_id", "INTEGER", "FK"),
-            ("item_id", "INTEGER", "FK"),
-            ("quantity", "REAL", ""),
-            ("price", "REAL", ""),
-            ("discount", "REAL", ""),
-            ("amount", "REAL", ""),
-        ],
+    "units": dict(
+        title="units — единицы измерения",
+        x=1350,
+        y=30,
+        w=300,
+        group="ref",
+        fields=[("id", "INTEGER", "PK"), ("name", "TEXT", "")],
     ),
 }
 
@@ -150,107 +162,127 @@ HEADER_H = 38
 ROW_H = 25
 PAD = 8
 
+# Цвета шапок по группам (новый дизайн v2)
+GROUP_COLORS = {
+    "ref": "#312E81",  # справочники — индиго
+    "orders": "#9F1239",  # заказы — пурпурный
+    "prod": "#065F46",  # производство — изумрудный
+    "spec": "#92400E",  # спецификация — янтарный
+}
+LINE_SOLID = "#6366F1"
+LINE_DASH = "#94A3B8"
+PK_COLOR = "#E11D48"
+FK_COLOR = "#B45309"
+FONT = "Tahoma, Geneva, Verdana, sans-serif"
+MONO = "Courier New, monospace"
+
 
 def box_h(e):
     return HEADER_H + len(e["fields"]) * ROW_H + PAD
 
 
-# (from_box, to_box, points, label, color, dash)
+# (from_box, to_box, points, label, color, dash) — координаты до сдвига DY
 rels = [
-    ("units", "items", [(180, 30 + box_h(entities["units"])), (180, 180)], "1:N", "#0F766E", ""),
-    ("units", "spec", [(330, 75), (410, 75)], "1:N", "#0F766E", ""),
-    ("items", "prices", [(195, 180 + box_h(entities["items"])), (195, 500)], "1:N", "#0F766E", ""),
-    ("items", "spec", [(360, 210), (410, 210)], "1:N (product_id)", "#0F766E", ""),
-    ("items", "spec", [(360, 245), (410, 245)], "1:N (component_id)", "#0F766E", ""),
+    # Каналы над заголовком: единицы -> номенклатура и единицы -> производство
+    ("units", "items", [(1500, 30), (1500, 16), (625, 16), (625, 30)], "1:N", LINE_SOLID, ""),
     (
-        "counterparties",
-        "customer_orders",
-        [(585, 360 + box_h(entities["counterparties"])), (585, 690)],
+        "units",
+        "production_orders",
+        [(1560, 30), (1560, 8), (1090, 8), (1090, 30)],
         "1:N",
-        "#0F766E",
+        LINE_SOLID,
         "",
     ),
-    ("customer_orders", "customer_order_items", [(760, 800), (1260, 800)], "1:N", "#0F766E", ""),
+    # Номенклатура: вниз к ценам, влево к спецификации, вправо к производству
+    ("items", "prices", [(610, 226), (610, 300)], "1:N", LINE_SOLID, ""),
+    (
+        "items",
+        "spec",
+        [(460, 175), (405, 175), (405, 590), (460, 590)],
+        "1:N (product_id)",
+        LINE_SOLID,
+        "",
+    ),
+    (
+        "items",
+        "spec",
+        [(460, 195), (420, 195), (420, 615), (460, 615)],
+        "1:N (component_id)",
+        LINE_SOLID,
+        "",
+    ),
+    ("items", "production_orders", [(790, 130), (910, 130)], "1:N", LINE_SOLID, ""),
+    (
+        "items",
+        "production_order_materials",
+        [(790, 210), (884, 210), (884, 415), (910, 415)],
+        "1:N",
+        LINE_SOLID,
+        "",
+    ),
+    (
+        "items",
+        "production_order_operations",
+        [(790, 224), (898, 224), (898, 640), (910, 640)],
+        "1:N",
+        LINE_SOLID,
+        "",
+    ),
+    # Заказы: контрагенты -> заказы -> позиции (левая колонка)
+    ("counterparties", "customer_orders", [(205, 251), (205, 320)], "1:N", LINE_SOLID, ""),
+    ("customer_orders", "customer_order_items", [(205, 516), (205, 590)], "1:N", LINE_SOLID, ""),
+    # Номенклатура -> позиции заказа (обход снизу слева)
     (
         "items",
         "customer_order_items",
-        [
-            (290, 180 + box_h(entities["items"])),
-            (290, 955),
-            (1435, 955),
-            (1435, 690 + box_h(entities["customer_order_items"])),
-        ],
+        [(460, 140), (395, 140), (395, 870), (14, 870), (14, 700), (30, 700)],
         "1:N",
-        "#0F766E",
+        LINE_SOLID,
         "",
     ),
-    (
-        "items",
-        "production_orders",
-        [(250, 180), (250, 12), (1010, 12), (1010, 30)],
-        "1:N",
-        "#0F766E",
-        "",
-    ),
-    (
-        "items",
-        "production_order_materials",
-        [(360, 315), (790, 315), (790, 405), (830, 405)],
-        "1:N",
-        "#0F766E",
-        "",
-    ),
-    (
-        "items",
-        "production_order_operations",
-        [(360, 335), (805, 335), (805, 665), (830, 665)],
-        "1:N",
-        "#0F766E",
-        "",
-    ),
+    # Производство: заказ -> материалы/операции
     (
         "production_orders",
         "production_order_materials",
-        [(1010, 30 + box_h(entities["production_orders"])), (1010, 340)],
+        [(1090, 251), (1090, 330)],
         "1:N",
-        "#0F766E",
+        LINE_SOLID,
         "",
     ),
     (
         "production_orders",
         "production_order_operations",
-        [(1190, 160), (1225, 160), (1225, 665), (1190, 665)],
+        [(1270, 160), (1280, 160), (1280, 640), (1270, 640)],
         "1:N",
-        "#0F766E",
+        LINE_SOLID,
         "",
     ),
-    # Связи по единицам измерения (тонкие, пунктир)
-    (
-        "units",
-        "production_orders",
-        [(90, 30), (90, 4), (1010, 4), (1010, 30)],
-        "1:N",
-        "#9CA3AF",
-        "5,4",
-    ),
+    # Связи по единицам измерения (тонкие, пунктир) — справа вниз
     (
         "units",
         "production_order_materials",
-        [(30, 100), (14, 100), (14, 945), (790, 945), (790, 430), (830, 430)],
+        [(1400, 126), (1400, 770), (1312, 770), (1312, 415), (1270, 415)],
         "1:N",
-        "#9CA3AF",
-        "5,4",
+        LINE_DASH,
+        "6,4",
     ),
     (
         "units",
         "production_order_operations",
-        [(30, 115), (22, 115), (22, 965), (800, 965), (800, 700), (830, 700)],
+        [(1370, 126), (1370, 800), (1296, 800), (1296, 670), (1270, 670)],
         "1:N",
-        "#9CA3AF",
-        "5,4",
+        LINE_DASH,
+        "6,4",
+    ),
+    (
+        "units",
+        "spec",
+        [(1450, 126), (1450, 860), (842, 860), (842, 650), (830, 650)],
+        "1:N",
+        LINE_DASH,
+        "6,4",
     ),
 ]
-
 
 rels = [
     (a, b, [(x, y + DY) for x, y in pts], label, color, dash)
@@ -262,102 +294,134 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def longest_segment(pts):
+    """Индекс самого длинного сегмента и признак вертикали."""
+    best, best_len, best_vertical = 0, -1, False
+    for i in range(len(pts) - 1):
+        (x1, y1), (x2, y2) = pts[i], pts[i + 1]
+        length = abs(x2 - x1) + abs(y2 - y1)
+        if length > best_len:
+            best, best_len, best_vertical = i, length, abs(y2 - y1) > abs(x2 - x1)
+    return best, best_vertical
+
+
 svg = []
 svg.append(
     '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">'
     % (W, H, W, H)
 )
-svg.append('<rect width="%d" height="%d" fill="#FFFBEB"/>' % (W, H))
+svg.append("<defs>")
+svg.append('<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">')
+svg.append('<circle cx="2" cy="2" r="1.2" fill="#CBD5E1"/>')
+svg.append("</pattern>")
+svg.append("</defs>")
+svg.append('<rect width="%d" height="%d" fill="#F1F5F9"/>' % (W, H))
+svg.append('<rect width="%d" height="%d" fill="url(#dots)"/>' % (W, H))
 svg.append(
-    '<text x="30" y="26" font-family="Calibri, Arial" font-size="26" font-weight="700" fill="#111827">ER-диаграмма ИС учёта заказов (3НФ)</text>'
+    '<text x="30" y="30" font-family="%s" font-size="24" font-weight="700" fill="#0F172A">'
+    "ER-диаграмма ИС учёта заказов (3НФ)</text>" % FONT
 )
 svg.append(
-    '<text x="30" y="48" font-family="Calibri, Arial" font-size="12" fill="#6B7280">КИМ 09.02.07-5-2027, вариант БУ, задание 1 · PK — первичный ключ, FK — внешний ключ, 1:N — связь «один ко многим»</text>'
+    '<text x="30" y="52" font-family="%s" font-size="11.5" fill="#475569">'
+    "КИМ 09.02.07-5-2027, вариант БУ, задание 1 · PK — первичный ключ, FK — внешний ключ, "
+    "1:N — связь «один ко многим»</text>" % FONT
 )
+svg.append('<line x1="30" y1="64" x2="1630" y2="64" stroke="#C7D2FE" stroke-width="2"/>')
 
 # Коннекторы (под боксами)
 for a, b, pts, label, color, dash in rels:
     d = "M " + " L ".join("%d %d" % (x, y) for x, y in pts)
     da = (' stroke-dasharray="%s"' % dash) if dash else ""
-    svg.append('<path d="%s" fill="none" stroke="%s" stroke-width="2.2"%s/>' % (d, color, da))
-    # маленькие кружки на концах
+    svg.append('<path d="%s" fill="none" stroke="%s" stroke-width="2"%s/>' % (d, color, da))
     for x, y in (pts[0], pts[-1]):
-        svg.append('<circle cx="%d" cy="%d" r="4.0" fill="%s"/>' % (x, y, color))
-    # подпись у середины первого сегмента
-    x1, y1 = pts[0]
-    x2, y2 = pts[1]
+        svg.append('<circle cx="%d" cy="%d" r="3.5" fill="%s"/>' % (x, y, color))
+    idx, vertical = longest_segment(pts)
+    (x1, y1), (x2, y2) = pts[idx], pts[idx + 1]
     mx, my = (x1 + x2) // 2, (y1 + y2) // 2
-    svg.append(
-        '<rect x="%d" y="%d" width="%d" height="15" rx="3" fill="#FFFFFF" opacity="0.95"/>'
-        % (mx - 3, my - 12, 8 * len(label) + 6)
-    )
-    svg.append(
-        '<text x="%d" y="%d" font-family="Calibri, Arial" font-size="10" fill="%s">%s</text>'
-        % (mx, my, color, esc(label))
-    )
+    rect_w = 8 * len(label) + 6
+    if vertical:
+        # Подпись вдоль вертикального сегмента (повёрнута на 90°)
+        svg.append(
+            '<g transform="rotate(-90 %d %d)">'
+            '<rect x="%d" y="%d" width="%d" height="14" rx="3" fill="#FFFFFF" opacity="0.95"/>'
+            '<text x="%d" y="%d" font-family="%s" font-size="10" fill="%s" text-anchor="middle">%s</text>'
+            "</g>"
+            % (mx, my, mx - rect_w // 2, my - 7, rect_w, mx, my + 3.5, FONT, color, esc(label))
+        )
+    else:
+        svg.append(
+            '<rect x="%d" y="%d" width="%d" height="14" rx="3" fill="#FFFFFF" opacity="0.95"/>'
+            % (mx - rect_w // 2, my - 7, rect_w)
+        )
+        svg.append(
+            '<text x="%d" y="%d" font-family="%s" font-size="10" fill="%s" text-anchor="middle">%s</text>'
+            % (mx, my + 3.5, FONT, color, esc(label))
+        )
 
 # Боксы
 for key, e in entities.items():
     x, y, w = e["x"], e["y"] + DY, e["w"]
     h = box_h(e)
+    header = GROUP_COLORS[e["group"]]
     svg.append("<g>")
     svg.append(
-        '<rect x="%d" y="%d" width="%d" height="%d" rx="10" fill="#FFFFFF" stroke="#374151" stroke-width="1.8"/>'
+        '<rect x="%d" y="%d" width="%d" height="%d" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>'
         % (x, y, w, h)
     )
+    # Шапка со скруглёнными верхними углами
     svg.append(
-        '<path d="M %d %d h %d a 6 6 0 0 1 6 6 v %d h -%d z" fill="#065F46"/>'
-        % (x, y, w, HEADER_H - 6, w)
+        '<path d="M %d %d a 6 6 0 0 1 6 -6 h %d a 6 6 0 0 1 6 6 v %d h %d z" fill="%s"/>'
+        % (x, y + 6, w - 12, HEADER_H - 6, -w, header)
     )
     svg.append(
-        '<text x="%d" y="%d" font-family="Calibri, Arial" font-size="12.5" font-weight="700" fill="#FFFFFF">%s</text>'
-        % (x + 8, y + 24, esc(e["title"]))
+        '<text x="%d" y="%d" font-family="%s" font-size="11.5" font-weight="700" fill="#FFFFFF">%s</text>'
+        % (x + 8, y + 24, FONT, esc(e["title"]))
     )
     for i, (name, typ, k) in enumerate(e["fields"]):
         fy = y + HEADER_H + i * ROW_H
         if i % 2 == 1:
             svg.append(
-                '<rect x="%d" y="%d" width="%d" height="%d" fill="#F0FDF4"/>'
+                '<rect x="%d" y="%d" width="%d" height="%d" fill="#F8FAFC"/>'
                 % (x + 1, fy, w - 2, ROW_H)
             )
-        color = "#9D174D" if k == "PK" else ("#0369A1" if k == "FK" else "#111827")
+        color = PK_COLOR if k == "PK" else (FK_COLOR if k == "FK" else "#0F172A")
         weight = "700" if k in ("PK", "FK") else "400"
         svg.append(
-            '<text x="%d" y="%d" font-family="Courier New, monospace" font-size="11.5" font-weight="%s" fill="%s">%s</text>'
-            % (x + 8, fy + 17, weight, color, esc(name))
+            '<text x="%d" y="%d" font-family="%s" font-size="11.5" font-weight="%s" fill="%s">%s</text>'
+            % (x + 8, fy + 17, MONO, weight, color, esc(name))
         )
         svg.append(
-            '<text x="%d" y="%d" font-family="Courier New, monospace" font-size="10.5" fill="#6B7280">%s</text>'
-            % (x + 150, fy + 17, esc(typ))
+            '<text x="%d" y="%d" font-family="%s" font-size="10.5" fill="#64748B">%s</text>'
+            % (x + 150, fy + 17, MONO, esc(typ))
         )
         if k:
             svg.append(
-                '<text x="%d" y="%d" font-family="Calibri, Arial" font-size="9.5" font-weight="700" fill="%s" text-anchor="end">%s</text>'
-                % (x + w - 8, fy + 17, color, k)
+                '<text x="%d" y="%d" font-family="%s" font-size="9.5" font-weight="700" fill="%s" '
+                'text-anchor="end">%s</text>' % (x + w - 8, fy + 17, FONT, color, k)
             )
     svg.append("</g>")
 
-# Легенда
-lx, ly = 1260, 35
+# Легенда (правый нижний угол)
+lx, ly = 1330, 955
 svg.append(
-    '<rect x="%d" y="%d" width="300" height="62" rx="5" fill="#ECFDF5" stroke="#A7F3D0"/>'
+    '<rect x="%d" y="%d" width="320" height="62" rx="6" fill="#FFFFFF" stroke="#C7D2FE"/>'
     % (lx, ly)
 )
 svg.append(
-    '<text x="%d" y="%d" font-family="Calibri, Arial" font-size="11" font-weight="700" fill="#111827">Обозначения</text>'
-    % (lx + 10, ly + 18)
+    '<text x="%d" y="%d" font-family="%s" font-size="11" font-weight="700" fill="#312E81">Обозначения</text>'
+    % (lx + 10, ly + 18, FONT)
 )
 svg.append(
-    '<text x="%d" y="%d" font-family="Calibri, Arial" font-size="10.5" fill="#9D174D">PK — первичный ключ</text>'
-    % (lx + 10, ly + 34)
+    '<text x="%d" y="%d" font-family="%s" font-size="10.5" fill="%s">PK — первичный ключ</text>'
+    % (lx + 10, ly + 34, FONT, PK_COLOR)
 )
 svg.append(
-    '<text x="%d" y="%d" font-family="Calibri, Arial" font-size="10.5" fill="#0369A1">FK — внешний ключ</text>'
-    % (lx + 150, ly + 34)
+    '<text x="%d" y="%d" font-family="%s" font-size="10.5" fill="%s">FK — внешний ключ</text>'
+    % (lx + 155, ly + 34, FONT, FK_COLOR)
 )
 svg.append(
-    '<text x="%d" y="%d" font-family="Calibri, Arial" font-size="10" fill="#6B7280">Серые пунктирные линии — связи по единицам измерения.</text>'
-    % (lx + 10, ly + 50)
+    '<text x="%d" y="%d" font-family="%s" font-size="10" fill="#64748B">'
+    "Серые пунктирные линии — связи по единицам измерения.</text>" % (lx + 10, ly + 50, FONT)
 )
 svg.append("</svg>")
 
@@ -367,7 +431,7 @@ html = (
 <title>ER-диаграмма — КИМ 09.02.07-5-2027</title>
 <style>
 @page { size: A3 landscape; margin: 8mm; }
-body { margin: 0; background: #FFFBEB; }
+body { margin: 0; background: #F1F5F9; }
 svg { width: 100%; height: auto; }
 </style></head><body>
 """
