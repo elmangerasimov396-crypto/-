@@ -13,7 +13,7 @@ HTML_OUT = os.path.join(HERE, "ER-диаграмма.html")
 
 # --- геометрия холста и оформление (не меняются) ---
 CANVAS_W, CANVAS_TOP = 1660, 1080
-TITLE_SHIFT = 70          # сдвиг блоков вниз относительно строк заголовка
+TITLE_SHIFT = 34          # небольшой отступ блоков сверху (названия на листе нет)
 HEAD_H, ROW_H = 38, 25    # высоты шапки таблицы и строки поля
 INK_BLUE, INK_GREY = "#2563eb", "#94a3b8"
 PK_RED, FK_GREEN = "#b91c1c", "#047857"
@@ -21,44 +21,44 @@ PK_RED, FK_GREEN = "#b91c1c", "#047857"
 Entity = namedtuple("Entity", "key title x y w fields")
 
 ENTITIES = [
-    Entity("meas", "meas_units — единицы измерения", 30, 40, 320, [
+    Entity("meas", "meas_units — единицы измерения", 30, 44, 356, [
         ("unit_id", "INTEGER", "PK"), ("unit_name", "TEXT", "")]),
-    Entity("nom", "nomenclature — номенклатура", 30, 200, 350, [
+    Entity("nom", "nomenclature — номенклатура", 30, 292, 384, [
         ("item_id", "INTEGER", "PK"), ("item_code", "TEXT", ""),
         ("item_name", "TEXT", ""), ("item_kind", "TEXT", ""),
         ("base_unit_id", "INTEGER", "FK"), ("prod_code", "TEXT", "")]),
-    Entity("price", "item_prices — цены номенклатуры", 30, 460, 330, [
+    Entity("price", "item_prices — цены номенклатуры", 30, 540, 370, [
         ("price_id", "INTEGER", "PK"), ("priced_item_id", "INTEGER", "FK"),
         ("unit_price", "REAL", ""), ("currency_code", "TEXT", ""),
         ("effective_from", "TEXT", "")]),
-    Entity("partner", "business_partners — контрагенты", 30, 700, 350, [
+    Entity("partner", "business_partners — контрагенты", 30, 740, 384, [
         ("partner_id", "INTEGER", "PK"), ("source_ref", "TEXT", ""),
         ("partner_name", "TEXT", ""), ("tax_no", "TEXT", ""),
         ("address_text", "TEXT", ""), ("phone_text", "TEXT", ""),
         ("partner_type", "TEXT", "")]),
-    Entity("comp", "product_composition — состав изделия", 440, 40, 380, [
+    Entity("comp", "product_composition — состав изделия", 648, 44, 408, [
         ("line_id", "INTEGER", "PK"), ("finished_item_id", "INTEGER", "FK"),
         ("line_kind", "TEXT", ""), ("component_item_id", "INTEGER", "FK"),
         ("norm_qty", "REAL", ""), ("norm_unit_id", "INTEGER", "FK"),
         ("time_norm", "REAL", "")]),
-    Entity("buyer", "buyer_orders — заказы покупателей", 440, 340, 350, [
+    Entity("buyer", "buyer_orders — заказы покупателей", 648, 292, 392, [
         ("order_id", "INTEGER", "PK"), ("order_no", "TEXT", ""),
         ("placed_on", "TEXT", ""), ("executor_partner_id", "INTEGER", "FK"),
         ("buyer_partner_id", "INTEGER", "FK"), ("doc_total", "REAL", "")]),
-    Entity("work", "work_orders — заказы на производство", 440, 620, 360, [
+    Entity("work", "work_orders — заказы на производство", 648, 540, 404, [
         ("work_order_id", "INTEGER", "PK"), ("work_no", "TEXT", ""),
         ("start_date", "TEXT", ""), ("shop_name", "TEXT", ""),
         ("manufactured_item_id", "INTEGER", "FK"), ("planned_qty", "REAL", ""),
         ("planned_unit_id", "INTEGER", "FK")]),
-    Entity("mat", "work_order_materials — материалы работ", 850, 40, 360, [
+    Entity("mat", "work_order_materials — материалы работ", 1236, 44, 372, [
         ("need_id", "INTEGER", "PK"), ("work_order_ref", "INTEGER", "FK"),
         ("material_item_id", "INTEGER", "FK"), ("needed_qty", "REAL", ""),
         ("need_unit_id", "INTEGER", "FK")]),
-    Entity("ops", "work_order_operations — операции работ", 850, 300, 360, [
+    Entity("ops", "work_order_operations — операции работ", 1236, 292, 372, [
         ("op_line_id", "INTEGER", "PK"), ("work_order_ref", "INTEGER", "FK"),
         ("operation_item_id", "INTEGER", "FK"), ("op_qty", "REAL", ""),
         ("op_unit_id", "INTEGER", "FK")]),
-    Entity("lines", "buyer_order_lines — строки заказа", 850, 560, 370, [
+    Entity("lines", "buyer_order_lines — строки заказа", 1236, 540, 388, [
         ("line_id", "INTEGER", "PK"), ("buyer_order_id", "INTEGER", "FK"),
         ("ordered_item_id", "INTEGER", "FK"), ("ordered_qty", "REAL", ""),
         ("sale_price", "REAL", ""), ("discount_amt", "REAL", ""),
@@ -89,43 +89,42 @@ BLUE, DASHED = (INK_BLUE, ""), (INK_GREY, "5,4")
 # Один кортеж на связь: подпись, (цвет, пунктир), ломаная из точек излома.
 # Вертикальные участки идут по «каналам» в промежутках между колонками блоков.
 ROUTES = [
-    ("1:N", BLUE, [right_edge("meas", 0), (390, row_y("meas", 0)),
-                   (390, row_y("nom", 4)), right_edge("nom", 4)]),
-    ("1:N", BLUE, [right_edge("meas", 1), (402, row_y("meas", 1)),
-                   (402, row_y("comp", 5)), left_edge("comp", 5)]),
-    ("1:N", BLUE, [right_edge("nom", 2), (414, row_y("nom", 2)),
-                   (414, row_y("price", 1)), right_edge("price", 1)]),
-    ("1:N", BLUE, [right_edge("nom", 0), (426, row_y("nom", 0)),
-                   (426, row_y("comp", 1)), left_edge("comp", 1)]),
-    ("1:N (component)", BLUE, [right_edge("nom", 1), (390, row_y("nom", 1)),
-                               (390, row_y("comp", 3)), left_edge("comp", 3)]),
-    ("1:N", BLUE, [right_edge("partner", 0), (402, row_y("partner", 0)),
-                   (402, row_y("buyer", 3)), left_edge("buyer", 3)]),
-    ("1:N", BLUE, [right_edge("partner", 1), (414, row_y("partner", 1)),
-                   (414, row_y("buyer", 4)), left_edge("buyer", 4)]),
-    ("1:N", BLUE, [right_edge("buyer", 0), (832, row_y("buyer", 0)),
-                   (832, row_y("lines", 1)), left_edge("lines", 1)]),
-    ("1:N", BLUE, [right_edge("nom", 4), (390, row_y("nom", 4)), (390, 1022),
-                   (838, 1022), (838, row_y("lines", 2)), left_edge("lines", 2)]),
-    ("1:N", BLUE, [right_edge("nom", 3), (426, row_y("nom", 3)),
-                   (426, row_y("work", 4)), left_edge("work", 4)]),
-    ("1:N", BLUE, [right_edge("nom", 5), (426, row_y("nom", 5)), (426, 92),
-                   (838, 92), (838, row_y("mat", 2)), left_edge("mat", 2)]),
-    ("1:N", BLUE, [right_edge("nom", 3), (414, row_y("nom", 3)), (414, 1040),
-                   (826, 1040), (826, row_y("ops", 2)), left_edge("ops", 2)]),
-    ("1:N", BLUE, [right_edge("work", 0), (838, row_y("work", 0)),
-                   (838, row_y("mat", 1)), left_edge("mat", 1)]),
-    ("1:N", BLUE, [right_edge("work", 1), (826, row_y("work", 1)),
-                   (826, row_y("ops", 1)), left_edge("ops", 1)]),
+    ("1:N", BLUE, [right_edge("meas", 0), (448, row_y("meas", 0)),
+                   (448, row_y("nom", 4)), right_edge("nom", 4)]),
+    ("1:N", BLUE, [right_edge("meas", 1), (466, row_y("meas", 1)),
+                   (466, row_y("comp", 5)), left_edge("comp", 5)]),
+    ("1:N", BLUE, [right_edge("nom", 2), (484, row_y("nom", 2)),
+                   (484, row_y("price", 1)), right_edge("price", 1)]),
+    ("1:N", BLUE, [right_edge("nom", 0), (502, row_y("nom", 0)),
+                   (502, row_y("comp", 1)), left_edge("comp", 1)]),
+    ("1:N (component)", BLUE, [right_edge("nom", 1), (520, row_y("nom", 1)),
+                               (520, row_y("comp", 3)), left_edge("comp", 3)]),
+    ("1:N", BLUE, [right_edge("partner", 0), (538, row_y("partner", 0)),
+                   (538, row_y("buyer", 3)), left_edge("buyer", 3)]),
+    ("1:N", BLUE, [right_edge("partner", 1), (556, row_y("partner", 1)),
+                   (556, row_y("buyer", 4)), left_edge("buyer", 4)]),
+    ("1:N", BLUE, [right_edge("buyer", 0), (1078, row_y("buyer", 0)),
+                   (1078, row_y("lines", 1)), left_edge("lines", 1)]),
+    ("1:N", BLUE, [right_edge("nom", 4), (574, row_y("nom", 4)), (574, 1012),
+                   (1132, 1012), (1132, row_y("lines", 2)), left_edge("lines", 2)]),
+    ("1:N", BLUE, [right_edge("nom", 3), (592, row_y("nom", 3)),
+                   (592, row_y("work", 4)), left_edge("work", 4)]),
+    ("1:N", BLUE, [right_edge("nom", 5), (610, row_y("nom", 5)), (610, 62),
+                   (1150, 62), (1150, row_y("mat", 2)), left_edge("mat", 2)]),
+    ("1:N", BLUE, [right_edge("nom", 3), (628, row_y("nom", 3)), (628, 1040),
+                   (1168, 1040), (1168, row_y("ops", 2)), left_edge("ops", 2)]),
+    ("1:N", BLUE, [right_edge("work", 0), (1096, row_y("work", 0)),
+                   (1096, row_y("mat", 1)), left_edge("mat", 1)]),
+    ("1:N", BLUE, [right_edge("work", 1), (1114, row_y("work", 1)),
+                   (1114, row_y("ops", 1)), left_edge("ops", 1)]),
     # Связи по единицам измерения показаны серым пунктиром (как в легенде).
-    ("1:N", DASHED, [left_edge("meas", 0), (14, row_y("meas", 0)), (14, 1002),
-                     (402, 1002), (402, row_y("work", 6)), left_edge("work", 6)]),
-    ("1:N", DASHED, [left_edge("meas", 1), (22, row_y("meas", 1)), (22, 1058),
-                     (845, 1058), (845, row_y("mat", 4)), left_edge("mat", 4)]),
-    ("1:N", DASHED, [left_edge("meas", 1), (8, row_y("meas", 1)), (8, 1046),
-                     (813, 1046), (813, row_y("ops", 4)), left_edge("ops", 4)]),
+    ("1:N", DASHED, [left_edge("meas", 0), (14, row_y("meas", 0)), (14, 1028),
+                     (610, 1028), (610, row_y("work", 6)), left_edge("work", 6)]),
+    ("1:N", DASHED, [left_edge("meas", 1), (22, row_y("meas", 1)), (22, 1064),
+                     (1186, 1064), (1186, row_y("mat", 4)), left_edge("mat", 4)]),
+    ("1:N", DASHED, [left_edge("meas", 1), (8, row_y("meas", 1)), (8, 1052),
+                     (1204, 1052), (1204, row_y("ops", 4)), left_edge("ops", 4)]),
 ]
-
 # На самой диаграмме нет названия сверху, поясняющих надписей про ключи,
 # легенды и реквизитов внизу (пояснения живут в README задания).
 

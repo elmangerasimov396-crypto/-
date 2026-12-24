@@ -143,7 +143,7 @@ const HOME_PAGE = `<!DOCTYPE html>
     @keyframes stripMove { from { background-position: 0% 0; } to { background-position: 200% 0; } }
     @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) {
-      body::before, .shell { animation: none; }
+      body::before, .shell, .hero-art svg { animation: none; }
     }
     .page { position: relative; z-index: 1; display: flex; justify-content: center; padding: 36px 20px 46px; }
     .shell { width: 100%; max-width: 980px; display: grid; gap: 18px; animation: rise .5s ease both; }
@@ -154,6 +154,27 @@ const HOME_PAGE = `<!DOCTYPE html>
       backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     }
     .hero { position: relative; overflow: hidden; padding: 30px 32px 26px; }
+    .hero::after {
+      content: "API"; position: absolute; right: 6px; bottom: -34px; z-index: 0; pointer-events: none;
+      font-size: 132px; font-weight: 900; letter-spacing: 2px; color: rgba(255,255,255,.055);
+    }
+    .hero-art { width: 228px; flex: 0 0 auto; position: relative; z-index: 1; }
+    .hero-art svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 16px 26px rgba(2,6,23,.5)); animation: floatY 4.5s ease-in-out infinite alternate; }
+    @keyframes floatY { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+    .stats { position: relative; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .stat {
+      padding: 9px 15px; border-radius: 999px; font-size: 13px; color: #e0e7ff;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+    }
+    .stat b { color: #67e8f9; font-weight: 900; margin-right: 5px; }
+    .live-dot {
+      display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 1px;
+      background: #34d399; box-shadow: 0 0 0 0 rgba(52,211,153,.55); animation: pulseDot 1.8s ease-out infinite;
+    }
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(52,211,153,.55); }
+      100% { box-shadow: 0 0 0 9px rgba(52,211,153,0); }
+    }
     .hero::before {
       content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%;
       right: -140px; top: -180px; pointer-events: none;
@@ -199,7 +220,12 @@ const HOME_PAGE = `<!DOCTYPE html>
     .endpoint code { color: #a5f3fc; font-family: Consolas, monospace; font-size: 16px; font-weight: 700; }
     .endpoint .hint { margin-left: auto; color: #94a3b8; font-size: 12.5px; }
     .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .feature { padding: 19px 20px; transition: transform .15s, box-shadow .15s; }
+    .feature { position: relative; overflow: hidden; padding: 19px 20px; transition: transform .15s, box-shadow .15s; }
+    .feature::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, #06b6d4, #2563eb, #7c3aed); }
+    .feature:nth-child(2)::before { background: linear-gradient(90deg, #ec4899, #f59e0b, #ef4444); }
+    .feature:nth-child(3)::before { background: linear-gradient(90deg, #10b981, #06b6d4, #2563eb); }
+    .feature:nth-child(2) .icon { background: linear-gradient(135deg, #ec4899, #f59e0b); }
+    .feature:nth-child(3) .icon { background: linear-gradient(135deg, #10b981, #06b6d4); }
     .feature:hover { transform: translateY(-3px); box-shadow: 0 30px 60px rgba(2,6,23,.55); }
     .icon {
       width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 11px;
@@ -254,6 +280,7 @@ const HOME_PAGE = `<!DOCTYPE html>
       h1 { font-size: 28px; }
       .page { padding: 22px 14px 34px; }
       .endpoint .hint { margin-left: 0; }
+      .hero-art { display: none; }
     }
   </style>
 </head>
@@ -270,6 +297,28 @@ const HOME_PAGE = `<!DOCTYPE html>
               <p class="subtitle">Задание 5 · интеграция программных модулей</p>
             </div>
           </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="artG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+                <linearGradient id="artG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+                <linearGradient id="artG3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+              </defs>
+              <path d="M74 80 L142 52 L198 86" fill="none" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5 4" opacity=".75"/>
+              <rect x="16" y="44" width="112" height="76" rx="12" fill="url(#artG1)"/>
+              <rect x="28" y="58" width="74" height="8" rx="4" fill="#ffffff" opacity=".9"/>
+              <rect x="28" y="74" width="92" height="6" rx="3" fill="#ffffff" opacity=".55"/>
+              <rect x="28" y="86" width="84" height="6" rx="3" fill="#ffffff" opacity=".55"/>
+              <rect x="28" y="98" width="56" height="6" rx="3" fill="#ffffff" opacity=".4"/>
+              <rect x="118" y="16" width="104" height="70" rx="12" fill="url(#artG2)"/>
+              <text x="170" y="58" text-anchor="middle" font-family="Segoe UI, Arial" font-size="18" font-weight="800" fill="#ffffff">GET</text>
+              <rect x="136" y="68" width="68" height="7" rx="3.5" fill="#ffffff" opacity=".8"/>
+              <rect x="86" y="94" width="120" height="44" rx="12" fill="url(#artG3)"/>
+              <circle cx="108" cy="116" r="8" fill="#ffffff" opacity=".92"/>
+              <rect x="124" y="109" width="66" height="7" rx="3.5" fill="#ffffff" opacity=".88"/>
+              <rect x="124" y="121" width="44" height="6" rx="3" fill="#ffffff" opacity=".6"/>
+            </svg>
+          </div>
           <div class="statuses">
             <span class="chip ok">200 · OK</span><span class="chip warn">400</span><span class="chip err">500</span>
           </div>
@@ -277,7 +326,8 @@ const HOME_PAGE = `<!DOCTYPE html>
         <p class="lead">Сервис читает заметки из базы данных и отдаёт их уже обработанными:
         заголовок склеивается с логином автора, содержание уходит без изменений,
         а дата переводится в формат ДД.ММ.ГГГГ.</p>
-        <div class="endpoint"><span class="method">GET</span><code>/api/notes</code><span class="hint">JSON · без авторизации</span></div>
+        <div class="stats"><span class="stat"><b>1</b>эндпоинт</span><span class="stat"><b>4</b>поля в ответе</span><span class="stat"><b>200 · 400 · 500</b>коды ответов</span></div>
+        <div class="endpoint"><span class="method">GET</span><code>/api/notes</code><span class="hint"><span class="live-dot"></span>JSON · без авторизации</span></div>
       </section>
 
       <section class="features">
