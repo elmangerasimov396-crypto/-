@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет пользователя — Информационная система</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="brand">
+        <div class="logo">ИС</div>
+        <div>
+          <h1>Кабинет пользователя</h1>
+          <p class="subtitle">Рабочее место сотрудника</p>
+        </div>
+      </div>
+      <p id="greeting" style="font-size:15px;line-height:1.6">Спрашиваем сервер, кто вошёл…</p>
+      <p style="font-size:13px;color:#64748b;line-height:1.5">Вам доступен обычный пользовательский раздел системы. Управлять учётными записями может только администратор.</p>
+      <p style="margin-top:18px"><a href="#" id="signOut" class="link">Завершить сеанс</a></p>
+    </div>
+  </div>
+  <script>
+    async function loadProfile() {
+      const greeting = document.getElementById('greeting');
+      try {
+        const response = await fetch('/api/me');
+        if (response.status === 401) { window.location.href = '/'; return; }
+        const me = await response.json();
+        greeting.textContent =
+          `Вы вошли как ${me.login} · роль: ${me.role === 'admin' ? 'Администратор' : 'Пользователь'}.`;
+      } catch (_err) {
+        greeting.textContent = 'Данные пользователя сейчас недоступны — попробуйте войти ещё раз.';
+      }
+    }
+    document.getElementById('signOut').addEventListener('click', async (event) => {
+      event.preventDefault();
+      try { await fetch('/api/logout', { method: 'POST' }); } catch (_err) { /* сеанс и так пуст */ }
+      window.location.href = '/';
+    });
+    loadProfile();
+  </script>
+</body>
+</html>

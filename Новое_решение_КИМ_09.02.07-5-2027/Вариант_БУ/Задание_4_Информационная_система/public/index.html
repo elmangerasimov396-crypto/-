@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Авторизация — Информационная система</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="brand">
+        <div class="logo">ИС</div>
+        <div>
+          <h1>Информационная система</h1>
+          <p class="subtitle">Вход для работы с заказами</p>
+        </div>
+      </div>
+
+      <form id="authForm" novalidate>
+        <label class="field">
+          <span>Логин</span>
+          <input id="loginField" name="login" type="text" autocomplete="username" placeholder="Укажите логин" required>
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input id="passwordField" name="password" type="password" autocomplete="current-password" placeholder="Укажите пароль" required>
+        </label>
+
+        <div class="captcha">
+          <div class="captcha-head">
+            <span>Проверка по картинке</span>
+            <span class="hint">Кликните две плитки, чтобы поменять их местами</span>
+          </div>
+          <div id="tileBoard" class="puzzle" aria-label="Пазл из четырёх фрагментов"></div>
+          <button type="button" id="verifyBtn" class="btn secondary">Сверить картинку</button>
+        </div>
+
+        <button type="submit" id="enterBtn" class="btn primary" disabled>Войти</button>
+      </form>
+
+      <div id="notice" class="message" role="alert"></div>
+      <p class="footer-note">Вход для проверки: <b>director / Director27</b> (администратор), <b>petrov / Petrov27</b> (пользователь)</p>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

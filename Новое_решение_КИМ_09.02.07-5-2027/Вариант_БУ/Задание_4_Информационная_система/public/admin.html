@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Управление пользователями — Информационная система</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="card wide">
+      <div class="topbar">
+        <div>
+          <h2>Учётные записи</h2>
+          <div class="user">Добавление, изменение и снятие блокировки пользователей</div>
+        </div>
+        <div class="user">
+          <span id="whoAmI">…</span> · <a href="#" id="logout" class="link">Выйти</a>
+        </div>
+      </div>
+
+      <form id="addAccountForm" class="row" novalidate>
+        <label class="field">
+          <span>Имя входа нового пользователя</span>
+          <input id="creatorLogin" type="text" placeholder="например, kuznetsov" required>
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input id="creatorPassword" type="password" placeholder="не короче 4 символов" required>
+        </label>
+        <label class="field" style="max-width:170px">
+          <span>Права</span>
+          <select id="creatorRole">
+            <option value="user">Пользователь</option>
+            <option value="admin">Администратор</option>
+          </select>
+        </label>
+        <button type="submit" class="btn primary" style="width:auto">Создать запись</button>
+      </form>
+
+      <div id="adminNotice" class="message" role="alert"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Код</th><th>Логин</th><th>Роль</th><th>Состояние</th><th>Неудачных попыток</th><th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="accountsBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <script src="/admin.js"></script>
+</body>
+</html>

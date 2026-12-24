@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>ER-диаграмма — КИМ 09.02.07-5-2027</title>
+<style>
+@page { size: A3 landscape; margin: 10mm; }
+body { margin: 0; background: #ffffff; }
+svg { width: 100%; height: auto; }
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1080" viewBox="0 0 1660 1080">
+<rect width="1660" height="1080" fill="#ffffff"/>
+<text x="30" y="26" font-family="Segoe UI, Arial" font-size="24" font-weight="700" fill="#0f172a">Схема данных учёта заказов (третья нормальная форма)</text>
+<text x="30" y="48" font-family="Segoe UI, Arial" font-size="12" fill="#475569">КИМ 09.02.07-5-2027, вариант БУ, задание 1 · PK — первичный ключ · FK — внешний ключ · 1:N — связь «один ко многим»</text>
+<path d="M 350 160 L 390 160 L 390 420 L 380 420" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 350 185 L 402 185 L 402 285 L 440 285" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 380 370 L 414 370 L 414 605 L 360 605" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 380 320 L 426 320 L 426 185 L 440 185" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 380 345 L 390 345 L 390 235 L 440 235" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 380 820 L 402 820 L 402 535 L 440 535" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 380 845 L 414 845 L 414 560 L 440 560" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 790 460 L 832 460 L 832 705 L 850 705" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 380 420 L 390 420 L 390 1022 L 838 1022 L 838 730 L 850 730" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 380 395 L 426 395 L 426 840 L 440 840" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 380 445 L 426 445 L 426 92 L 838 92 L 838 210 L 850 210" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 380 395 L 414 395 L 414 1040 L 826 1040 L 826 470 L 850 470" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 800 740 L 838 740 L 838 185 L 850 185" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 800 765 L 826 765 L 826 445 L 850 445" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 30 160 L 14 160 L 14 1002 L 402 1002 L 402 890 L 440 890" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+<path d="M 30 185 L 22 185 L 22 1058 L 845 1058 L 845 260 L 850 260" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+<path d="M 30 185 L 8 185 L 8 1046 L 813 1046 L 813 520 L 850 520" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+<g>
+<rect x="30" y="110" width="320" height="96" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<path d="M 30 110 h 320 a 6 6 0 0 1 6 6 v 32 h -320 z" fill="#1e3a8a"/>
+<text x="38" y="134" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">meas_units — единицы измерения</text>
+<text x="38" y="165" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">unit_id</text>
+<text x="192" y="165" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="342" y="165" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="end">PK</text>
+<rect x="31" y="173" width="318" height="25" fill="#f1f5f9"/>
+<text x="38" y="190" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">unit_name</text>
+<text x="192" y="190" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+</g>
+<g>
+<rect x="30" y="270" width="350" height="196" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<path d="M 30 270 h 350 a 6 6 0 0 1 6 6 v 32 h -350 z" fill="#1e3a8a"/>
+<text x="38" y="294" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">nomenclature — номенклатура</text>
+<text x="38" y="325" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">item_id</text>
+<text x="192" y="325" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="372" y="325" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="end">PK</text>
+<rect x="31" y="333" width="348" height="25" fill="#f1f5f9"/>
+<text x="38" y="350" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">item_code</text>
+<text x="192" y="350" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<text x="38" y="375" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">item_name</text>
+<text x="192" y="375" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<rect x="31" y="383" width="348" height="25" fill="#f1f5f9"/>
+<text x="38" y="400" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">item_kind</text>
+<text x="192" y="400" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<text x="38" y="425" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">base_unit_id</text>
+<text x="192" y="425" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="372" y="425" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+<rect x="31" y="433" width="348" height="25" fill="#f1f5f9"/>
+<text x="38" y="450" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">prod_code</text>
+<text x="192" y="450" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+</g>
+<g>
+<rect x="30" y="530" width="330" height="171" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<path d="M 30 530 h 330 a 6 6 0 0 1 6 6 v 32 h -330 z" fill="#1e3a8a"/>
+<text x="38" y="554" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">item_prices — цены номенклатуры</text>
+<text x="38" y="585" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">price_id</text>
+<text x="192" y="585" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="352" y="585" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="end">PK</text>
+<rect x="31" y="593" width="328" height="25" fill="#f1f5f9"/>
+<text x="38" y="610" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">priced_item_id</text>
+<text x="192" y="610" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="352" y="610" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+<text x="38" y="635" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">unit_price</text>
+<text x="192" y="635" font-family="Consolas, monospace" font-size="10.5" fill="#475569">REAL</text>
+<rect x="31" y="643" width="328" height="25" fill="#f1f5f9"/>
+<text x="38" y="660" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">currency_code</text>
+<text x="192" y="660" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<text x="38" y="685" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">effective_from</text>
+<text x="192" y="685" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+</g>
+<g>
+<rect x="30" y="770" width="350" height="221" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<path d="M 30 770 h 350 a 6 6 0 0 1 6 6 v 32 h -350 z" fill="#1e3a8a"/>
+<text x="38" y="794" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">business_partners — контрагенты</text>
+<text x="38" y="825" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">partner_id</text>
+<text x="192" y="825" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="372" y="825" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="end">PK</text>
+<rect x="31" y="833" width="348" height="25" fill="#f1f5f9"/>
+<text x="38" y="850" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">source_ref</text>
+<text x="192" y="850" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<text x="38" y="875" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">partner_name</text>
+<text x="192" y="875" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<rect x="31" y="883" width="348" height="25" fill="#f1f5f9"/>
+<text x="38" y="900" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">tax_no</text>
+<text x="192" y="900" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<text x="38" y="925" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">address_text</text>
+<text x="192" y="925" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<rect x="31" y="933" width="348" height="25" fill="#f1f5f9"/>
+<text x="38" y="950" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">phone_text</text>
+<text x="192" y="950" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<text x="38" y="975" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">partner_type</text>
+<text x="192" y="975" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+</g>
+<g>
+<rect x="440" y="110" width="380" height="221" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<path d="M 440 110 h 380 a 6 6 0 0 1 6 6 v 32 h -380 z" fill="#1e3a8a"/>
+<text x="448" y="134" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">product_composition — состав изделия</text>
+<text x="448" y="165" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">line_id</text>
+<text x="602" y="165" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="812" y="165" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="end">PK</text>
+<rect x="441" y="173" width="378" height="25" fill="#f1f5f9"/>
+<text x="448" y="190" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">finished_item_id</text>
+<text x="602" y="190" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="812" y="190" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+<text x="448" y="215" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">line_kind</text>
+<text x="602" y="215" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<rect x="441" y="223" width="378" height="25" fill="#f1f5f9"/>
+<text x="448" y="240" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">component_item_id</text>
+<text x="602" y="240" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="812" y="240" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+<text x="448" y="265" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">norm_qty</text>
+<text x="602" y="265" font-family="Consolas, monospace" font-size="10.5" fill="#475569">REAL</text>
+<rect x="441" y="273" width="378" height="25" fill="#f1f5f9"/>
+<text x="448" y="290" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">norm_unit_id</text>
+<text x="602" y="290" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="812" y="290" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+<text x="448" y="315" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">time_norm</text>
+<text x="602" y="315" font-family="Consolas, monospace" font-size="10.5" fill="#475569">REAL</text>
+</g>
+<g>
+<rect x="440" y="410" width="350" height="196" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<path d="M 440 410 h 350 a 6 6 0 0 1 6 6 v 32 h -350 z" fill="#1e3a8a"/>
+<text x="448" y="434" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">buyer_orders — заказы покупателей</text>
+<text x="448" y="465" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">order_id</text>
+<text x="602" y="465" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="782" y="465" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="end">PK</text>
+<rect x="441" y="473" width="348" height="25" fill="#f1f5f9"/>
+<text x="448" y="490" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">order_no</text>
+<text x="602" y="490" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<text x="448" y="515" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">placed_on</text>
+<text x="602" y="515" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<rect x="441" y="523" width="348" height="25" fill="#f1f5f9"/>
+<text x="448" y="540" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">executor_partner_id</text>
+<text x="602" y="540" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="782" y="540" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+<text x="448" y="565" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">buyer_partner_id</text>
+<text x="602" y="565" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="782" y="565" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+<rect x="441" y="573" width="348" height="25" fill="#f1f5f9"/>
+<text x="448" y="590" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">doc_total</text>
+<text x="602" y="590" font-family="Consolas, monospace" font-size="10.5" fill="#475569">REAL</text>
+</g>
+<g>
+<rect x="440" y="690" width="360" height="221" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<path d="M 440 690 h 360 a 6 6 0 0 1 6 6 v 32 h -360 z" fill="#1e3a8a"/>
+<text x="448" y="714" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">work_orders — заказы на производство</text>
+<text x="448" y="745" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">work_order_id</text>
+<text x="602" y="745" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="792" y="745" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="end">PK</text>
+<rect x="441" y="753" width="358" height="25" fill="#f1f5f9"/>
+<text x="448" y="770" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">work_no</text>
+<text x="602" y="770" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<text x="448" y="795" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">start_date</text>
+<text x="602" y="795" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<rect x="441" y="803" width="358" height="25" fill="#f1f5f9"/>
+<text x="448" y="820" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">shop_name</text>
+<text x="602" y="820" font-family="Consolas, monospace" font-size="10.5" fill="#475569">TEXT</text>
+<text x="448" y="845" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">manufactured_item_id</text>
+<text x="602" y="845" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="792" y="845" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+<rect x="441" y="853" width="358" height="25" fill="#f1f5f9"/>
+<text x="448" y="870" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">planned_qty</text>
+<text x="602" y="870" font-family="Consolas, monospace" font-size="10.5" fill="#475569">REAL</text>
+<text x="448" y="895" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">planned_unit_id</text>
+<text x="602" y="895" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="792" y="895" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+</g>
+<g>
+<rect x="850" y="110" width="360" height="171" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<path d="M 850 110 h 360 a 6 6 0 0 1 6 6 v 32 h -360 z" fill="#1e3a8a"/>
+<text x="858" y="134" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">work_order_materials — материалы работ</text>
+<text x="858" y="165" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">need_id</text>
+<text x="1012" y="165" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="1202" y="165" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="end">PK</text>
+<rect x="851" y="173" width="358" height="25" fill="#f1f5f9"/>
+<text x="858" y="190" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">work_order_ref</text>
+<text x="1012" y="190" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="1202" y="190" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+<text x="858" y="215" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">material_item_id</text>
+<text x="1012" y="215" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="1202" y="215" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+<rect x="851" y="223" width="358" height="25" fill="#f1f5f9"/>
+<text x="858" y="240" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">needed_qty</text>
+<text x="1012" y="240" font-family="Consolas, monospace" font-size="10.5" fill="#475569">REAL</text>
+<text x="858" y="265" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">need_unit_id</text>
+<text x="1012" y="265" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="1202" y="265" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+</g>
+<g>
+<rect x="850" y="370" width="360" height="171" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<path d="M 850 370 h 360 a 6 6 0 0 1 6 6 v 32 h -360 z" fill="#1e3a8a"/>
+<text x="858" y="394" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">work_order_operations — операции работ</text>
+<text x="858" y="425" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">op_line_id</text>
+<text x="1012" y="425" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="1202" y="425" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="end">PK</text>
+<rect x="851" y="433" width="358" height="25" fill="#f1f5f9"/>
+<text x="858" y="450" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">work_order_ref</text>
+<text x="1012" y="450" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="1202" y="450" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+<text x="858" y="475" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">operation_item_id</text>
+<text x="1012" y="475" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="1202" y="475" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+<rect x="851" y="483" width="358" height="25" fill="#f1f5f9"/>
+<text x="858" y="500" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">op_qty</text>
+<text x="1012" y="500" font-family="Consolas, monospace" font-size="10.5" fill="#475569">REAL</text>
+<text x="858" y="525" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">op_unit_id</text>
+<text x="1012" y="525" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="1202" y="525" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+</g>
+<g>
+<rect x="850" y="630" width="370" height="221" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<path d="M 850 630 h 370 a 6 6 0 0 1 6 6 v 32 h -370 z" fill="#1e3a8a"/>
+<text x="858" y="654" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">buyer_order_lines — строки заказа</text>
+<text x="858" y="685" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">line_id</text>
+<text x="1012" y="685" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="1212" y="685" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="end">PK</text>
+<rect x="851" y="693" width="368" height="25" fill="#f1f5f9"/>
+<text x="858" y="710" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">buyer_order_id</text>
+<text x="1012" y="710" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="1212" y="710" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+<text x="858" y="735" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ordered_item_id</text>
+<text x="1012" y="735" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INTEGER</text>
+<text x="1212" y="735" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="end">FK</text>
+<rect x="851" y="743" width="368" height="25" fill="#f1f5f9"/>
+<text x="858" y="760" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">ordered_qty</text>
+<text x="1012" y="760" font-family="Consolas, monospace" font-size="10.5" fill="#475569">REAL</text>
+<text x="858" y="785" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">sale_price</text>
+<text x="1012" y="785" font-family="Consolas, monospace" font-size="10.5" fill="#475569">REAL</text>
+<rect x="851" y="793" width="368" height="25" fill="#f1f5f9"/>
+<text x="858" y="810" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">discount_amt</text>
+<text x="1012" y="810" font-family="Consolas, monospace" font-size="10.5" fill="#475569">REAL</text>
+<text x="858" y="835" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">line_total</text>
+<text x="1012" y="835" font-family="Consolas, monospace" font-size="10.5" fill="#475569">REAL</text>
+</g>
+<circle cx="350" cy="160" r="3.2" fill="#2563eb"/>
+<circle cx="380" cy="420" r="3.2" fill="#2563eb"/>
+<rect x="367" y="148" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="370" y="160" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:N</text>
+<circle cx="350" cy="185" r="3.2" fill="#2563eb"/>
+<circle cx="440" cy="285" r="3.2" fill="#2563eb"/>
+<rect x="373" y="173" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="376" y="185" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:N</text>
+<circle cx="380" cy="370" r="3.2" fill="#2563eb"/>
+<circle cx="360" cy="605" r="3.2" fill="#2563eb"/>
+<rect x="394" y="358" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="397" y="370" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:N</text>
+<circle cx="380" cy="320" r="3.2" fill="#2563eb"/>
+<circle cx="440" cy="185" r="3.2" fill="#2563eb"/>
+<rect x="400" y="308" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="403" y="320" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:N</text>
+<circle cx="380" cy="345" r="3.2" fill="#2563eb"/>
+<circle cx="440" cy="235" r="3.2" fill="#2563eb"/>
+<rect x="382" y="333" width="126" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="385" y="345" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:N (component)</text>
+<circle cx="380" cy="820" r="3.2" fill="#2563eb"/>
+<circle cx="440" cy="535" r="3.2" fill="#2563eb"/>
+<rect x="388" y="808" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="391" y="820" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:N</text>
+<circle cx="380" cy="845" r="3.2" fill="#2563eb"/>
+<circle cx="440" cy="560" r="3.2" fill="#2563eb"/>
+<rect x="394" y="833" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="397" y="845" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:N</text>
+<circle cx="790" cy="460" r="3.2" fill="#2563eb"/>
+<circle cx="850" cy="705" r="3.2" fill="#2563eb"/>
+<rect x="808" y="448" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="811" y="460" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:N</text>
+<circle cx="380" cy="420" r="3.2" fill="#2563eb"/>
+<circle cx="850" cy="730" r="3.2" fill="#2563eb"/>
+<rect x="382" y="408" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="385" y="420" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:N</text>
+<circle cx="380" cy="395" r="3.2" fill="#2563eb"/>
+<circle cx="440" cy="840" r="3.2" fill="#2563eb"/>
+<rect x="400" y="383" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="403" y="395" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:N</text>
+<circle cx="380" cy="445" r="3.2" fill="#2563eb"/>
+<circle cx="850" cy="210" r="3.2" fill="#2563eb"/>
+<rect x="400" y="433" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="403" y="445" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:N</text>
+<circle cx="380" cy="395" r="3.2" fill="#2563eb"/>
+<circle cx="850" cy="470" r="3.2" fill="#2563eb"/>
+<rect x="394" y="383" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="397" y="395" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:N</text>
+<circle cx="800" cy="740" r="3.2" fill="#2563eb"/>
+<circle cx="850" cy="185" r="3.2" fill="#2563eb"/>
+<rect x="816" y="728" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="819" y="740" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:N</text>
+<circle cx="800" cy="765" r="3.2" fill="#2563eb"/>
+<circle cx="850" cy="445" r="3.2" fill="#2563eb"/>
+<rect x="810" y="753" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="813" y="765" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:N</text>
+<circle cx="30" cy="160" r="3.2" fill="#94a3b8"/>
+<circle cx="440" cy="890" r="3.2" fill="#94a3b8"/>
+<circle cx="30" cy="185" r="3.2" fill="#94a3b8"/>
+<circle cx="850" cy="260" r="3.2" fill="#94a3b8"/>
+<circle cx="30" cy="185" r="3.2" fill="#94a3b8"/>
+<circle cx="850" cy="520" r="3.2" fill="#94a3b8"/>
+<rect x="1220" y="110" width="380" height="62" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="1230" y="128" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#0f172a">Обозначения</text>
+<text x="1230" y="144" font-family="Segoe UI, Arial" font-size="10.5" fill="#b91c1c">PK — первичный ключ</text>
+<text x="1370" y="144" font-family="Segoe UI, Arial" font-size="10.5" fill="#047857">FK — внешний ключ</text>
+<text x="1230" y="160" font-family="Segoe UI, Arial" font-size="10" fill="#475569">Серые пунктирные линии — связи по единицам измерения.</text>
+</svg>
+</body></html>

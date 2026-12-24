@@ -1,0 +1,206 @@
+{
+  "info": {
+    "name": "КИМ 09.02.07-5-2027 · задание 5 · сервис заметок",
+    "description": "Запросы к сервису заметок и их проверки: обычный список, выборка по id, пустой результат, неверный параметр и имитация сбоя базы. Сервис должен быть запущен на порту из переменной baseUrl.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3007"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 · Все заметки одним списком (ожидается 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('код ответа равен 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('тело разбирается как JSON', function () { pm.response.to.be.json; });",
+              "const список = pm.response.json();",
+              "pm.test('ответ является массивом', function () { pm.expect(Array.isArray(список)).to.eql(true); });",
+              "pm.test('в списке есть записи', function () { pm.expect(список.length).to.be.above(0); });",
+              "pm.test('формат полей записи соответствует приложению 2', function () {",
+              "  const запись = список[0];",
+              "  pm.expect(запись).to.include.all.keys(['id', 'title_user', 'content', 'formatted_date']);",
+              "  pm.expect(запись.title_user).to.match(/^.+ - .+$/);",
+              "  pm.expect(запись.formatted_date).to.match(/^\\d{2}\\.\\d{2}\\.\\d{4}$/);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/notes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "notes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2 · Одна запись по её номеру id=3 (ожидается 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('код ответа равен 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('тело разбирается как JSON', function () { pm.response.to.be.json; });",
+              "const список = pm.response.json();",
+              "pm.test('ответ является массивом', function () { pm.expect(Array.isArray(список)).to.eql(true); });",
+              "pm.test('вернулась ровно одна запись с id=3', function () {",
+              "  pm.expect(список.length).to.eql(1);",
+              "  pm.expect(список[0].id).to.eql(3);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/notes?id=3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "notes"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3 · Номер id=999 не существует → пустой массив (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('код ответа равен 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('тело разбирается как JSON', function () { pm.response.to.be.json; });",
+              "const список = pm.response.json();",
+              "pm.test('ответ является массивом', function () { pm.expect(Array.isArray(список)).to.eql(true); });",
+              "pm.test('массив пуст, и это не ошибка', function () { pm.expect(список.length).to.eql(0); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/notes?id=999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "notes"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "999"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4 · Параметр id задан буквами (ожидается 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('код ответа равен 400', function () { pm.response.to.have.status(400); });",
+              "pm.test('тело разбирается как JSON', function () { pm.response.to.be.json; });",
+              "const тело = pm.response.json();",
+              "pm.test('в теле есть поле error со строкой', function () { pm.expect(тело.error).to.be.a('string'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/notes?id=abc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "notes"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "abc"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5 · Сбой базы через заголовок X-Simulate-Error (ожидается 500)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('код ответа равен 500', function () { pm.response.to.have.status(500); });",
+              "pm.test('тело разбирается как JSON', function () { pm.response.to.be.json; });",
+              "const тело = pm.response.json();",
+              "pm.test('в теле есть поле error со строкой', function () { pm.expect(тело.error).to.be.a('string'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Simulate-Error",
+            "value": "1",
+            "description": "Служебный заголовок: заставляет сервер сымитировать внутреннюю ошибку для проверки кода 500"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/notes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "notes"
+          ]
+        }
+      }
+    }
+  ]
+}
