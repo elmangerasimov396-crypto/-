@@ -108,8 +108,9 @@ function fetchNotes(onlyId, maxRows) {
   }));
 }
 
-// Оформленная главная страница сервиса (GET /): тот же синий дизайн, что
-// в задании 4, — градиентный фон, карточка, чипы эндпоинтов и пример ответа.
+// Главная страница сервиса (GET /): тёмный градиентный дизайн — герой-блок
+// с эндпоинтом, карточки полей ответа, таблица параметров и тёмная
+// кодовая панель с примером JSON. Сам API (GET /api/notes) не меняется.
 const HOME_PAGE = `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -118,121 +119,213 @@ const HOME_PAGE = `<!DOCTYPE html>
   <title>Сервис заметок — API</title>
   <style>
     * { box-sizing: border-box; }
-    body { position: relative; }
-    body::before {
-      content: ""; position: fixed; inset: 0 0 auto 0; height: 6px; z-index: 10;
-      background: linear-gradient(90deg, #1e3a8a, #2563eb 45%, #7c3aed 80%, #db2777);
-    }
     body {
-      margin: 0; min-height: 100vh; font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #0f172a;
+      margin: 0; min-height: 100vh; color: #eef2ff;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
       background:
-        radial-gradient(900px 500px at 15% -10%, rgba(37,99,235,.28), transparent 60%),
-        radial-gradient(800px 500px at 95% 0%, rgba(124,58,237,.20), transparent 55%),
-        linear-gradient(135deg, #dbeafe 0%, #eef2ff 45%, #f8fafc 100%);
+        radial-gradient(1000px 600px at 12% -10%, rgba(34,211,238,.30), transparent 60%),
+        radial-gradient(900px 600px at 92% 0%, rgba(236,72,153,.24), transparent 55%),
+        radial-gradient(850px 700px at 50% 112%, rgba(124,58,237,.32), transparent 60%),
+        linear-gradient(160deg, #0b1026 0%, #172554 48%, #312e81 100%);
       background-attachment: fixed;
     }
-    .page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-    .card {
-      position: relative; overflow: hidden; animation: cardIn .45s ease both;
-      width: 100%; max-width: 640px; background: #fff; border: 1px solid rgba(148,163,184,.35);
-      border-radius: 20px;
-      box-shadow: 0 24px 60px rgba(15,23,42,.18), 0 4px 14px rgba(15,23,42,.08); padding: 30px 32px 24px;
+    body::before {
+      content: ""; position: fixed; inset: 0 0 auto 0; height: 6px; z-index: 20;
+      background: linear-gradient(90deg, #06b6d4, #2563eb, #7c3aed, #ec4899, #06b6d4);
+      background-size: 200% 100%;
+      animation: stripMove 9s linear infinite;
     }
-    .card::before {
-      content: ""; position: absolute; inset: 0 0 auto 0; height: 6px;
-      background: linear-gradient(90deg, #1e3a8a, #2563eb 45%, #7c3aed 80%, #db2777);
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+      background-image: radial-gradient(rgba(255,255,255,.13) 1px, transparent 1.4px);
+      background-size: 26px 26px;
     }
-    @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.995); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
-    .brand { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+    @keyframes stripMove { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      body::before, .shell { animation: none; }
+    }
+    .page { position: relative; z-index: 1; display: flex; justify-content: center; padding: 36px 20px 46px; }
+    .shell { width: 100%; max-width: 980px; display: grid; gap: 18px; animation: rise .5s ease both; }
+    .panel {
+      background: linear-gradient(160deg, rgba(255,255,255,.11), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.17); border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(2,6,23,.45), inset 0 1px 0 rgba(255,255,255,.12);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    .hero { position: relative; overflow: hidden; padding: 30px 32px 26px; }
+    .hero::before {
+      content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+      right: -140px; top: -180px; pointer-events: none;
+      background: radial-gradient(circle, rgba(34,211,238,.35), transparent 65%);
+    }
+    .hero-top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; }
+    .brand { display: flex; gap: 16px; align-items: center; }
     .logo {
-      width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
-      background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; font-weight: 800; font-size: 17px;
-      box-shadow: 0 10px 22px rgba(37,99,235,.35), inset 0 1px 0 rgba(255,255,255,.35);
+      width: 64px; height: 64px; border-radius: 19px; display: grid; place-items: center; flex: 0 0 auto;
+      background: linear-gradient(135deg, #06b6d4, #2563eb 50%, #a855f7 85%);
+      color: #fff; font-weight: 900; font-size: 20px; letter-spacing: .5px;
+      box-shadow: 0 16px 34px rgba(37,99,235,.5), inset 0 1px 0 rgba(255,255,255,.4);
     }
-    h1 { margin: 0; font-size: 23px; color: #1e3a8a; }
+    .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #a5b4fc; }
+    h1 { margin: 3px 0 2px; font-size: 35px; line-height: 1.1; }
     @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-      .card h1 {
-        background: linear-gradient(90deg, #1e3a8a, #2563eb 55%, #7c3aed);
+      h1 {
+        background: linear-gradient(90deg, #ffffff, #a5f3fc 48%, #c4b5fd);
         -webkit-background-clip: text; background-clip: text; color: transparent;
       }
     }
-    .subtitle { margin: 3px 0 0; color: #64748b; font-size: 13px; }
-    .badge-code {
-      display: inline-block; margin: 10px 0 2px; padding: 4px 11px; border-radius: 999px;
-      background: #eef2ff; border: 1px solid #c7d2fe; color: #3730a3; font-size: 12px; font-weight: 700;
+    .subtitle { margin: 0; color: #c7d2fe; font-size: 14px; }
+    .statuses { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #e0e7ff;
     }
-    p { font-size: 14px; line-height: 1.55; color: #334155; }
+    .chip.ok { background: rgba(16,185,129,.22); border-color: rgba(52,211,153,.5); color: #a7f3d0; }
+    .chip.warn { background: rgba(245,158,11,.20); border-color: rgba(251,191,36,.5); color: #fde68a; }
+    .chip.err { background: rgba(239,68,68,.20); border-color: rgba(248,113,113,.5); color: #fecaca; }
+    p.lead { position: relative; margin: 18px 0 0; font-size: 15.5px; line-height: 1.65; color: #e0e7ff; max-width: 760px; }
     .endpoint {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-      background: linear-gradient(90deg, #1e3a8a, #312e81 55%, #7c3aed);
-      box-shadow: 0 12px 24px rgba(49, 46, 129, .35);
-      border-radius: 14px; padding: 13px 15px; margin: 16px 0;
+      position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      margin-top: 20px; padding: 15px 18px; border-radius: 16px;
+      background: rgba(2,6,23,.55); border: 1px solid rgba(165,243,252,.25);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
     }
-    .method { background: linear-gradient(135deg, #059669, #10b981); color: #fff; font-weight: 800; font-size: 12px; border-radius: 8px; padding: 4px 9px; box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
-    .endpoint code { color: #bfdbfe; font-family: Consolas, monospace; font-size: 13.5px; }
-    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; margin: 14px 0; }
-    th, td { padding: 9px 11px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    .method {
+      background: linear-gradient(135deg, #059669, #10b981); color: #fff; font-weight: 900; font-size: 12px;
+      letter-spacing: .06em; border-radius: 999px; padding: 6px 13px;
+      box-shadow: 0 8px 18px rgba(16,185,129,.4), inset 0 1px 0 rgba(255,255,255,.35);
+    }
+    .endpoint code { color: #a5f3fc; font-family: Consolas, monospace; font-size: 16px; font-weight: 700; }
+    .endpoint .hint { margin-left: auto; color: #94a3b8; font-size: 12.5px; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature { padding: 19px 20px; transition: transform .15s, box-shadow .15s; }
+    .feature:hover { transform: translateY(-3px); box-shadow: 0 30px 60px rgba(2,6,23,.55); }
+    .icon {
+      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 11px;
+      font-size: 19px; color: #fff; background: linear-gradient(135deg, rgba(6,182,212,.85), rgba(124,58,237,.85));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+    }
+    .feature h3 { margin: 0 0 6px; font-size: 15px; font-family: Consolas, monospace; color: #a5f3fc; }
+    .feature p { margin: 0; font-size: 13.5px; line-height: 1.55; color: #c7d2fe; }
+    .table-panel { padding: 8px 20px 14px; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
+    th, td { padding: 11px 10px; text-align: left; }
+    th { color: #bfdbfe; font-size: 11.5px; text-transform: uppercase; letter-spacing: .09em; border-bottom: 1px solid rgba(255,255,255,.16); }
+    td { color: #e0e7ff; border-bottom: 1px solid rgba(255,255,255,.08); }
     tbody tr:last-child td { border-bottom: 0; }
-    th { background: linear-gradient(90deg, #1e3a8a, #2563eb 55%, #7c3aed); color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
-    code.param { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 7px; padding: 1px 7px; font-family: Consolas, monospace; font-size: 12.5px; font-weight: 700; }
-    .status { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
-    .s200 { background: #dcfce7; color: #166534; } .s400 { background: #fef3c7; color: #92400e; } .s500 { background: #fee2e2; color: #991b1b; }
-    pre { background: #0f172a; color: #e2e8f0; border: 1px solid #1e293b; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 20px rgba(15,23,42,.18); border-radius: 14px; padding: 13px 15px; overflow-x: auto; font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.5; margin: 12px 0; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .btn {
-      display: inline-block; text-decoration: none; font-weight: 700; font-size: 14px;
-      border-radius: 12px; padding: 11px 17px;
+    tbody tr { transition: background .12s; }
+    tbody tr:hover { background: rgba(255,255,255,.05); }
+    code.param {
+      background: rgba(34,211,238,.14); color: #67e8f9; border: 1px solid rgba(103,232,249,.35);
+      border-radius: 7px; padding: 1px 7px; font-family: Consolas, monospace; font-size: 12.5px; font-weight: 700;
     }
-    .btn.primary { background: linear-gradient(135deg, #2563eb, #1d4ed8 55%, #6d28d9); color: #fff; box-shadow: 0 10px 20px rgba(37,99,235,.28); }
-    .btn.secondary { background: #fff; border: 1.5px solid #cbd5e1; color: #1e293b; }
-    .btn { transition: transform .12s, filter .15s, box-shadow .15s; }
-    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .status { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+    .s200 { background: rgba(16,185,129,.22); color: #6ee7b7; } .s400 { background: rgba(245,158,11,.22); color: #fcd34d; } .s500 { background: rgba(239,68,68,.22); color: #fca5a5; }
+    .code-panel { overflow: hidden; border-radius: 22px; background: #050816; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 24px 60px rgba(2,6,23,.5); }
+    .code-head {
+      display: flex; align-items: center; gap: 12px; padding: 12px 18px;
+      border-bottom: 1px solid rgba(255,255,255,.09); color: #94a3b8;
+      font-family: Consolas, monospace; font-size: 12.5px;
+    }
+    .dots { display: inline-flex; gap: 7px; }
+    .dots i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .dots i:nth-child(1) { background: #f87171; } .dots i:nth-child(2) { background: #fbbf24; } .dots i:nth-child(3) { background: #34d399; }
+    pre { margin: 0; padding: 18px 20px; overflow-x: auto; font-family: Consolas, monospace; font-size: 13.5px; line-height: 1.6; color: #e2e8f0; }
+    pre .k { color: #67e8f9; } pre .s { color: #86efac; } pre .n { color: #f9a8d4; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 800; font-size: 14.5px;
+      border-radius: 14px; padding: 13px 20px; transition: transform .13s, box-shadow .15s, filter .15s;
+    }
+    .btn.primary {
+      background: linear-gradient(90deg, #06b6d4, #2563eb 55%, #7c3aed); color: #fff;
+      box-shadow: 0 14px 30px rgba(37,99,235,.45), inset 0 1px 0 rgba(255,255,255,.3);
+    }
+    .btn.secondary {
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.3); color: #eef2ff;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
     .btn:active { transform: translateY(0); }
-    .footer { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; }
-    @media (max-width: 640px) { .page { padding: 14px; align-items: flex-start; } .card { padding: 24px 18px 20px; } }
+    .footer { margin: 2px 0 0; text-align: center; font-size: 13px; color: #a5b4fc; }
+    @media (max-width: 760px) {
+      .features { grid-template-columns: 1fr; }
+      .hero { padding: 24px 20px 20px; }
+      h1 { font-size: 28px; }
+      .page { padding: 22px 14px 34px; }
+      .endpoint .hint { margin-left: 0; }
+    }
   </style>
 </head>
 <body>
   <div class="page">
-    <div class="card">
-      <div class="brand">
-        <div class="logo">API</div>
-        <div>
-          <h1>Сервис заметок</h1>
-          <p class="subtitle">Задание 5 · интеграция программных модулей</p>
+    <main class="shell">
+      <section class="panel hero">
+        <div class="hero-top">
+          <div class="brand">
+            <div class="logo">API</div>
+            <div>
+              <div class="eyebrow">КИМ 09.02.07-5-2027 · вариант БУ · ПМ.02 (ИТС-31)</div>
+              <h1>Сервис заметок</h1>
+              <p class="subtitle">Задание 5 · интеграция программных модулей</p>
+            </div>
+          </div>
+          <div class="statuses">
+            <span class="chip ok">200 · OK</span><span class="chip warn">400</span><span class="chip err">500</span>
+          </div>
         </div>
-      </div>
-      <span class="badge-code">КИМ 09.02.07-5-2027 · вариант БУ · ПМ.02 (ИТС-31)</span>
-      <p>Сервис читает заметки из базы данных и отдаёт их уже обработанными:
-      заголовок склеивается с логином автора, содержание уходит без изменений,
-      а дата переводится в формат ДД.ММ.ГГГГ.</p>
+        <p class="lead">Сервис читает заметки из базы данных и отдаёт их уже обработанными:
+        заголовок склеивается с логином автора, содержание уходит без изменений,
+        а дата переводится в формат ДД.ММ.ГГГГ.</p>
+        <div class="endpoint"><span class="method">GET</span><code>/api/notes</code><span class="hint">JSON · без авторизации</span></div>
+      </section>
 
-      <div class="endpoint"><span class="method">GET</span><code>/api/notes</code></div>
+      <section class="features">
+        <article class="panel feature">
+          <span class="icon">✎</span>
+          <h3>title_user</h3>
+          <p>Заголовок заметки, склеенный с логином автора через дефис.</p>
+        </article>
+        <article class="panel feature">
+          <span class="icon">▤</span>
+          <h3>content</h3>
+          <p>Содержание заметки передаётся клиенту без изменений.</p>
+        </article>
+        <article class="panel feature">
+          <span class="icon">◷</span>
+          <h3>formatted_date</h3>
+          <p>Дата создания, переведённая в формат ДД.ММ.ГГГГ.</p>
+        </article>
+      </section>
 
-      <table>
-        <thead><tr><th>Параметр</th><th>Что значит</th><th>Код при ошибке</th></tr></thead>
-        <tbody>
-          <tr><td><code class="param">id</code></td><td>номер одной заметки (необязательно)</td><td><span class="status s400">400</span></td></tr>
-          <tr><td><code class="param">limit</code></td><td>предел числа записей (необязательно)</td><td><span class="status s400">400</span></td></tr>
-          <tr><td>—</td><td>успешный ответ, в том числе <code>[]</code></td><td><span class="status s200">200</span></td></tr>
-          <tr><td>—</td><td>внутренняя ошибка, тело как в приложении 2</td><td><span class="status s500">500</span></td></tr>
-        </tbody>
-      </table>
+      <section class="panel table-panel">
+        <table>
+          <thead><tr><th>Параметр</th><th>Что значит</th><th>Код при ошибке</th></tr></thead>
+          <tbody>
+            <tr><td><code class="param">id</code></td><td>номер одной заметки (необязательно)</td><td><span class="status s400">400</span></td></tr>
+            <tr><td><code class="param">limit</code></td><td>предел числа записей (необязательно)</td><td><span class="status s400">400</span></td></tr>
+            <tr><td>—</td><td>успешный ответ, в том числе <code>[]</code></td><td><span class="status s200">200</span></td></tr>
+            <tr><td>—</td><td>внутренняя ошибка, тело как в приложении 2</td><td><span class="status s500">500</span></td></tr>
+          </tbody>
+        </table>
+      </section>
 
-      <pre>{
-  "id": 1,
-  "title_user": "Конференция ИТ - user25",
-  "content": "…",
-  "formatted_date": "15.03.2027"
+      <section class="code-panel">
+        <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>Пример ответа · GET /api/notes?id=1</span></div>
+        <pre>{
+  <span class="k">"id"</span>: <span class="n">1</span>,
+  <span class="k">"title_user"</span>: <span class="s">"Конференция ИТ - user25"</span>,
+  <span class="k">"content"</span>: <span class="s">"…"</span>,
+  <span class="k">"formatted_date"</span>: <span class="s">"15.03.2027"</span>
 }</pre>
+      </section>
 
       <div class="links">
         <a class="btn primary" href="/api/notes">Открыть /api/notes</a>
         <a class="btn secondary" href="/api/health">Проверка сервиса</a>
       </div>
       <p class="footer">Подробно — в документации API (задание 6) и в коллекции Postman.</p>
-    </div>
+    </main>
   </div>
 </body>
 </html>`;

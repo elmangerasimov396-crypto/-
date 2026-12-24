@@ -126,8 +126,7 @@ ROUTES = [
                      (813, 1046), (813, row_y("ops", 4)), left_edge("ops", 4)]),
 ]
 
-TITLE_MAIN = "Схема данных учёта заказов (третья нормальная форма)"
-# На самой диаграмме — только название: без поясняющих надписей про ключи,
+# На самой диаграмме нет названия сверху, поясняющих надписей про ключи,
 # легенды и реквизитов внизу (пояснения живут в README задания).
 
 
@@ -153,11 +152,8 @@ def build_svg():
         f'</filter></defs>',
         f'<rect width="{CANVAS_W}" height="{CANVAS_TOP}" fill="#f8fafc"/>',
         f'<rect width="{CANVAS_W}" height="{CANVAS_TOP}" fill="url(#dots)"/>',
-        # Верхняя градиентная полоса и подчёркивание заголовка — фирменный акцент.
+        # Верхняя градиентная полоса — фирменный акцент (без названия сверху).
         f'<rect x="0" y="0" width="{CANVAS_W}" height="10" fill="url(#topStrip)"/>',
-        f'<text x="30" y="34" font-family="Segoe UI, Arial" font-size="24" '
-        f'font-weight="700" fill="#0f172a">{esc(TITLE_MAIN)}</text>',
-        f'<rect x="30" y="42" width="120" height="4" rx="2" fill="#2563eb"/>',
     ]
     # Линии связей рисуем первыми: блоки перекроют их концы у рамок.
     for label, (color, dash), pts in ROUTES:

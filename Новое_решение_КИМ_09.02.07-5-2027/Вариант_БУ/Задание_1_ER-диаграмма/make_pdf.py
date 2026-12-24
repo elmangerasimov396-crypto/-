@@ -79,12 +79,7 @@ pdf.rect(0, PAGE_H - S(10), PAGE_W / 2, S(10), stroke=0, fill=1)
 pdf.setFillColor(HexColor("#7c3aed"))
 pdf.rect(PAGE_W / 2, PAGE_H - S(10), PAGE_W / 2, S(10), stroke=0, fill=1)
 
-# Заголовки
-pdf.setFillColor(c)
-pdf.setFont(SANS_B, S(24))
-pdf.drawString(X(30), Y(26), er.TITLE_MAIN)
-pdf.setFillColor(HexColor("#2563eb"))
-pdf.roundRect(X(30), Y(42), S(120), S(4), S(2), stroke=0, fill=1)
+# Названия сверху на листе нет — только градиентная полоса и сама схема.
 
 # Линии связей (под блоками)
 for _label, (color, dash), pts in er.ROUTES:
