@@ -118,6 +118,11 @@ const HOME_PAGE = `<!DOCTYPE html>
   <title>Сервис заметок — API</title>
   <style>
     * { box-sizing: border-box; }
+    body { position: relative; }
+    body::before {
+      content: ""; position: fixed; inset: 0 0 auto 0; height: 6px; z-index: 10;
+      background: linear-gradient(90deg, #1e3a8a, #2563eb 45%, #7c3aed 80%, #db2777);
+    }
     body {
       margin: 0; min-height: 100vh; font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #0f172a;
       background:
@@ -128,17 +133,30 @@ const HOME_PAGE = `<!DOCTYPE html>
     }
     .page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
     .card {
+      position: relative; overflow: hidden; animation: cardIn .45s ease both;
       width: 100%; max-width: 640px; background: #fff; border: 1px solid rgba(148,163,184,.35);
-      border-top: 6px solid #2563eb; border-radius: 20px;
+      border-radius: 20px;
       box-shadow: 0 24px 60px rgba(15,23,42,.18), 0 4px 14px rgba(15,23,42,.08); padding: 30px 32px 24px;
     }
+    .card::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 6px;
+      background: linear-gradient(90deg, #1e3a8a, #2563eb 45%, #7c3aed 80%, #db2777);
+    }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.995); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
     .brand { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
     .logo {
       width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
       background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; font-weight: 800; font-size: 17px;
-      box-shadow: 0 10px 22px rgba(37,99,235,.35);
+      box-shadow: 0 10px 22px rgba(37,99,235,.35), inset 0 1px 0 rgba(255,255,255,.35);
     }
-    h1 { margin: 0; font-size: 23px; }
+    h1 { margin: 0; font-size: 23px; color: #1e3a8a; }
+    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+      .card h1 {
+        background: linear-gradient(90deg, #1e3a8a, #2563eb 55%, #7c3aed);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+    }
     .subtitle { margin: 3px 0 0; color: #64748b; font-size: 13px; }
     .badge-code {
       display: inline-block; margin: 10px 0 2px; padding: 4px 11px; border-radius: 999px;
@@ -147,26 +165,30 @@ const HOME_PAGE = `<!DOCTYPE html>
     p { font-size: 14px; line-height: 1.55; color: #334155; }
     .endpoint {
       display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-      background: #0f172a; border-radius: 14px; padding: 13px 15px; margin: 16px 0;
+      background: linear-gradient(90deg, #1e3a8a, #312e81 55%, #7c3aed);
+      box-shadow: 0 12px 24px rgba(49, 46, 129, .35);
+      border-radius: 14px; padding: 13px 15px; margin: 16px 0;
     }
-    .method { background: #2563eb; color: #fff; font-weight: 800; font-size: 12px; border-radius: 8px; padding: 4px 9px; }
+    .method { background: linear-gradient(135deg, #059669, #10b981); color: #fff; font-weight: 800; font-size: 12px; border-radius: 8px; padding: 4px 9px; box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
     .endpoint code { color: #bfdbfe; font-family: Consolas, monospace; font-size: 13.5px; }
     table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; margin: 14px 0; }
     th, td { padding: 9px 11px; border-bottom: 1px solid #e2e8f0; text-align: left; }
     tbody tr:last-child td { border-bottom: 0; }
-    th { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+    th { background: linear-gradient(90deg, #1e3a8a, #2563eb 55%, #7c3aed); color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
     code.param { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 7px; padding: 1px 7px; font-family: Consolas, monospace; font-size: 12.5px; font-weight: 700; }
     .status { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
     .s200 { background: #dcfce7; color: #166534; } .s400 { background: #fef3c7; color: #92400e; } .s500 { background: #fee2e2; color: #991b1b; }
-    pre { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px 15px; overflow-x: auto; font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.5; margin: 12px 0; }
+    pre { background: #0f172a; color: #e2e8f0; border: 1px solid #1e293b; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 10px 20px rgba(15,23,42,.18); border-radius: 14px; padding: 13px 15px; overflow-x: auto; font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.5; margin: 12px 0; }
     .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
     .btn {
       display: inline-block; text-decoration: none; font-weight: 700; font-size: 14px;
       border-radius: 12px; padding: 11px 17px;
     }
-    .btn.primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 10px 20px rgba(37,99,235,.28); }
+    .btn.primary { background: linear-gradient(135deg, #2563eb, #1d4ed8 55%, #6d28d9); color: #fff; box-shadow: 0 10px 20px rgba(37,99,235,.28); }
     .btn.secondary { background: #fff; border: 1.5px solid #cbd5e1; color: #1e293b; }
-    .btn:hover { filter: brightness(1.05); }
+    .btn { transition: transform .12s, filter .15s, box-shadow .15s; }
+    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
     .footer { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; }
     @media (max-width: 640px) { .page { padding: 14px; align-items: flex-start; } .card { padding: 24px 18px 20px; } }
   </style>

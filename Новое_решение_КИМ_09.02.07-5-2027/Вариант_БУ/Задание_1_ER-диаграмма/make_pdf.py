@@ -61,6 +61,18 @@ LEGEND_LINE = HexColor("#cbd5e1")
 pdf = canvas.Canvas(PDF_OUT, pagesize=landscape(A3))
 pdf.setTitle("ER-диаграмма — КИМ 09.02.07-5-2027")
 
+# Светлый фон с редкой сеткой точек — как подложка в HTML-версии.
+pdf.setFillColor(HexColor("#f8fafc"))
+pdf.rect(0, 0, PAGE_W, PAGE_H, stroke=0, fill=1)
+pdf.setFillColor(HexColor("#dbe4f0"))
+_gx = 14
+while _gx < er.CANVAS_W:
+    _gy = 28
+    while _gy < er.CANVAS_TOP:
+        pdf.circle(X(_gx), Y(_gy), S(1.3), stroke=0, fill=1)
+        _gy += 28
+    _gx += 28
+
 # Верхняя полоса-градиент (две половины) и подчёркивание — как в HTML-версии.
 pdf.setFillColor(HexColor("#2563eb"))
 pdf.rect(0, PAGE_H - S(10), PAGE_W / 2, S(10), stroke=0, fill=1)
@@ -73,9 +85,6 @@ pdf.setFont(SANS_B, S(24))
 pdf.drawString(X(30), Y(26), er.TITLE_MAIN)
 pdf.setFillColor(HexColor("#2563eb"))
 pdf.roundRect(X(30), Y(42), S(120), S(4), S(2), stroke=0, fill=1)
-pdf.setFillColor(GREY)
-pdf.setFont(SANS, S(12))
-pdf.drawString(X(30), Y(54), er.TITLE_SUB)
 
 # Линии связей (под блоками)
 for _label, (color, dash), pts in er.ROUTES:
@@ -89,20 +98,52 @@ for _label, (color, dash), pts in er.ROUTES:
     pdf.drawPath(path, stroke=1, fill=0)
 pdf.setDash()
 
+def _lerp_hex(a, b, f):
+    ca = tuple(int(a[i:i + 2], 16) for i in (1, 3, 5))
+    cb = tuple(int(b[i:i + 2], 16) for i in (1, 3, 5))
+    return HexColor("#%02x%02x%02x" % tuple(round(x + (y - x) * f) for x, y in zip(ca, cb)))
+
+
+def _gradient_header(x, top, w, hh):
+    """Шапка таблицы: горизонтальный градиент синий → фиолетовый внутри скруглённой формы."""
+    pdf.saveState()
+    clip = pdf.beginPath()
+    clip.roundRect(x, top - hh, w, hh, S(9))
+    pdf.clipPath(clip, stroke=0, fill=0)
+    steps = 28
+    for i in range(steps):
+        f = i / (steps - 1)
+        # три точки градиента: #1e3a8a -> #2563eb -> #7c3aed
+        col = _lerp_hex("#1e3a8a", "#2563eb", f * 2) if f < 0.55 else _lerp_hex("#2563eb", "#7c3aed", (f - 0.55) / 0.45)
+        pdf.setFillColor(col)
+        pdf.rect(x + w * i / steps, top - hh, w / steps + 0.6, hh, stroke=0, fill=1)
+    pdf.restoreState()
+    # Нижняя половина шапки — тем же градиентом, но без скругления углов.
+    for i in range(steps):
+        f = i / (steps - 1)
+        col = _lerp_hex("#1e3a8a", "#2563eb", f * 2) if f < 0.55 else _lerp_hex("#2563eb", "#7c3aed", (f - 0.55) / 0.45)
+        pdf.setFillColor(col)
+        pdf.rect(x + w * i / steps, top - hh, w / steps + 0.6, hh / 2, stroke=0, fill=1)
+
+
 # Блоки сущностей
 for e in er.ENTITIES:
     y0 = e.y + er.TITLE_SHIFT
     h = er.height_of(e)
     top = Y(y0)
+    # Мягкая тень под блоком.
+    pdf.saveState()
+    pdf.setFillAlpha(0.35)
+    pdf.setFillColor(HexColor("#94a3b8"))
+    pdf.setStrokeColor(HexColor("#94a3b8"))
+    pdf.roundRect(X(e.x) + S(3), top - S(h) - S(5), S(e.w), S(h), S(9), stroke=0, fill=1)
+    pdf.restoreState()
     pdf.setFillColor(HexColor("#ffffff"))
-    pdf.setStrokeColor(BORDER)
-    pdf.setLineWidth(S(1.6))
-    pdf.roundRect(X(e.x), top - S(h), S(e.w), S(h), S(6), stroke=1, fill=1)
-    # Шапка блока: скругление только сверху.
-    pdf.setFillColor(NAVY)
-    pdf.setStrokeColor(NAVY)
-    pdf.roundRect(X(e.x), top - S(er.HEAD_H), S(e.w), S(er.HEAD_H), S(6), stroke=1, fill=1)
-    pdf.rect(X(e.x), top - S(er.HEAD_H), S(e.w), S(er.HEAD_H / 2), stroke=0, fill=1)
+    pdf.setStrokeColor(HexColor("#cbd5e1"))
+    pdf.setLineWidth(S(1.4))
+    pdf.roundRect(X(e.x), top - S(h), S(e.w), S(h), S(9), stroke=1, fill=1)
+    # Шапка блока: градиент, скругление только сверху (низNow перекрыт телом).
+    _gradient_header(X(e.x), top, S(e.w), S(er.HEAD_H))
     pdf.setFillColor(HexColor("#ffffff"))
     pdf.setFont(SANS_B, S(12.5))
     pdf.drawString(X(e.x + 8), Y(y0 + 24), e.title)
@@ -119,9 +160,12 @@ for e in er.ENTITIES:
         pdf.setFont(MONO, S(10.5))
         pdf.drawString(X(e.x + 162), Y(fy + 17), ftype)
         if mark:
+            # Пометка ключа — маленькой пилюлей на правом краю строки.
+            pdf.setFillColor(HexColor("#fee2e2" if mark == "PK" else "#d1fae5"))
+            pdf.roundRect(X(e.x + e.w - 34), Y(fy) - S(er.ROW_H) + S(4), S(26), S(17), S(8.5), stroke=0, fill=1)
             pdf.setFillColor(col)
             pdf.setFont(SANS_B, S(9.5))
-            pdf.drawRightString(X(e.x + e.w - 8), Y(fy + 17), mark)
+            pdf.drawCentredString(X(e.x + e.w - 21), Y(fy + 17), mark)
 
 # Точки концов и подписи связей (поверх блоков)
 for label, (color, _dash), pts in er.ROUTES:
@@ -138,30 +182,6 @@ for label, (color, _dash), pts in er.ROUTES:
     pdf.setFillColor(HexColor(color))
     pdf.setFont(SANS, S(10))
     pdf.drawString(X(mx), Y(my + 10), label)
-
-# Легенда
-lx, ly, lw, lh = er.LEGEND
-pdf.setFillColor(LEGEND_BG)
-pdf.setStrokeColor(LEGEND_LINE)
-pdf.setLineWidth(S(1))
-pdf.roundRect(X(lx), Y(ly + lh), S(lw), S(lh), S(5), stroke=1, fill=1)
-pdf.setFillColor(c)
-pdf.setFont(SANS_B, S(11))
-pdf.drawString(X(lx + 10), Y(ly + 16), "Обозначения")
-pdf.setFillColor(HexColor(er.PK_RED))
-pdf.setFont(SANS, S(10.5))
-pdf.drawString(X(lx + 10), Y(ly + 32), "PK — первичный ключ")
-pdf.setFillColor(HexColor(er.FK_GREEN))
-pdf.drawString(X(lx + 150), Y(ly + 32), "FK — внешний ключ")
-pdf.setFillColor(GREY)
-pdf.setFont(SANS, S(10))
-pdf.drawString(X(lx + 10), Y(ly + 48), "Серые пунктирные линии — связи по единицам измерения.")
-
-# Подвал справа внизу.
-pdf.setFillColor(HexColor("#94a3b8"))
-pdf.setFont(SANS, S(10.5))
-pdf.drawRightString(X(er.CANVAS_W - 30), Y(er.CANVAS_TOP - 22),
-                    "КИМ 09.02.07-5-2027 · вариант БУ · ПМ.02 (ИТС-31)")
 
 pdf.showPage()
 pdf.save()

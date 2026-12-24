@@ -126,10 +126,9 @@ ROUTES = [
                      (813, 1046), (813, row_y("ops", 4)), left_edge("ops", 4)]),
 ]
 
-LEGEND = (1220, 110, 380, 62)
 TITLE_MAIN = "Схема данных учёта заказов (третья нормальная форма)"
-TITLE_SUB = ("КИМ 09.02.07-5-2027, вариант БУ, задание 1 · PK — первичный ключ · "
-             "FK — внешний ключ · 1:N — связь «один ко многим»")
+# На самой диаграмме — только название: без поясняющих надписей про ключи,
+# легенды и реквизитов внизу (пояснения живут в README задания).
 
 
 def esc(text):
@@ -140,17 +139,25 @@ def build_svg():
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS_W}" height="{CANVAS_TOP}" '
         f'viewBox="0 0 {CANVAS_W} {CANVAS_TOP}">',
-        f'<defs><linearGradient id="topStrip" x1="0" y1="0" x2="1" y2="0">'
+        f'<defs>'
+        f'<linearGradient id="topStrip" x1="0" y1="0" x2="1" y2="0">'
         f'<stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/>'
-        f'</linearGradient></defs>',
-        f'<rect width="{CANVAS_W}" height="{CANVAS_TOP}" fill="#ffffff"/>',
+        f'</linearGradient>'
+        f'<linearGradient id="entityGrad" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="#1e3a8a"/><stop offset="0.55" stop-color="#2563eb"/>'
+        f'<stop offset="1" stop-color="#7c3aed"/></linearGradient>'
+        f'<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">'
+        f'<circle cx="2" cy="2" r="1.3" fill="#dbe4f0"/></pattern>'
+        f'<filter id="boxShadow" x="-20%" y="-20%" width="140%" height="140%">'
+        f'<feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>'
+        f'</filter></defs>',
+        f'<rect width="{CANVAS_W}" height="{CANVAS_TOP}" fill="#f8fafc"/>',
+        f'<rect width="{CANVAS_W}" height="{CANVAS_TOP}" fill="url(#dots)"/>',
         # Верхняя градиентная полоса и подчёркивание заголовка — фирменный акцент.
         f'<rect x="0" y="0" width="{CANVAS_W}" height="10" fill="url(#topStrip)"/>',
         f'<text x="30" y="34" font-family="Segoe UI, Arial" font-size="24" '
         f'font-weight="700" fill="#0f172a">{esc(TITLE_MAIN)}</text>',
         f'<rect x="30" y="42" width="120" height="4" rx="2" fill="#2563eb"/>',
-        f'<text x="30" y="62" font-family="Segoe UI, Arial" font-size="12" '
-        f'fill="#475569">{esc(TITLE_SUB)}</text>',
     ]
     # Линии связей рисуем первыми: блоки перекроют их концы у рамок.
     for label, (color, dash), pts in ROUTES:
@@ -162,10 +169,10 @@ def build_svg():
         y0 = e.y + TITLE_SHIFT
         h = height_of(e)
         parts.append("<g>")
-        parts.append(f'<rect x="{e.x}" y="{y0}" width="{e.w}" height="{h}" rx="6" '
-                     f'fill="#ffffff" stroke="#334155" stroke-width="1.6"/>')
-        parts.append(f'<path d="M {e.x} {y0} h {e.w} a 6 6 0 0 1 6 6 v {HEAD_H - 6} '
-                     f'h {-e.w} z" fill="#1e3a8a"/>')
+        parts.append(f'<rect x="{e.x}" y="{y0}" width="{e.w}" height="{h}" rx="9" '
+                     f'fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#boxShadow)"/>')
+        parts.append(f'<path d="M {e.x} {y0} h {e.w} a 9 9 0 0 1 9 9 v {HEAD_H - 9} '
+                     f'h {-e.w} z" fill="url(#entityGrad)"/>')
         parts.append(f'<text x="{e.x + 8}" y="{y0 + 24}" font-family="Segoe UI, Arial" '
                      f'font-size="12.5" font-weight="700" fill="#ffffff">{esc(e.title)}</text>')
         for i, (name, ftype, mark) in enumerate(e.fields):
@@ -180,9 +187,12 @@ def build_svg():
             parts.append(f'<text x="{e.x + 162}" y="{fy + 17}" font-family="Consolas, monospace" '
                          f'font-size="10.5" fill="#475569">{esc(ftype)}</text>')
             if mark:
-                parts.append(f'<text x="{e.x + e.w - 8}" y="{fy + 17}" font-family="Segoe UI, Arial" '
+                pill = "#fee2e2" if mark == "PK" else "#d1fae5"
+                parts.append(f'<rect x="{e.x + e.w - 34}" y="{fy + 4}" width="26" height="17" '
+                             f'rx="8.5" fill="{pill}"/>')
+                parts.append(f'<text x="{e.x + e.w - 21}" y="{fy + 17}" font-family="Segoe UI, Arial" '
                              f'font-size="9.5" font-weight="700" fill="{col}" '
-                             f'text-anchor="end">{mark}</text>')
+                             f'text-anchor="middle">{mark}</text>')
         parts.append("</g>")
     # Точки на концах связей и подписи поверх блоков.
     for label, (color, _dash), pts in ROUTES:
@@ -196,21 +206,6 @@ def build_svg():
                      f'height="15" rx="3" fill="#ffffff" opacity="0.92"/>')
         parts.append(f'<text x="{mx}" y="{my}" font-family="Segoe UI, Arial" '
                      f'font-size="10" fill="{color}">{esc(label)}</text>')
-    lx, ly, lw, lh = LEGEND
-    parts.append(f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="5" '
-                 f'fill="#f8fafc" stroke="#cbd5e1"/>')
-    parts.append(f'<text x="{lx + 10}" y="{ly + 18}" font-family="Segoe UI, Arial" '
-                 f'font-size="11" font-weight="700" fill="#0f172a">Обозначения</text>')
-    parts.append(f'<text x="{lx + 10}" y="{ly + 34}" font-family="Segoe UI, Arial" '
-                 f'font-size="10.5" fill="{PK_RED}">PK — первичный ключ</text>')
-    parts.append(f'<text x="{lx + 150}" y="{ly + 34}" font-family="Segoe UI, Arial" '
-                 f'font-size="10.5" fill="{FK_GREEN}">FK — внешний ключ</text>')
-    parts.append(f'<text x="{lx + 10}" y="{ly + 50}" font-family="Segoe UI, Arial" '
-                 f'font-size="10" fill="#475569">Серые пунктирные линии — связи по единицам измерения.</text>')
-    # Подвал справа внизу (там нет связей и блоков) — как подвал в docx.
-    parts.append(f'<text x="{CANVAS_W - 30}" y="{CANVAS_TOP - 14}" font-family="Segoe UI, Arial" '
-                 f'font-size="10.5" fill="#94a3b8" text-anchor="end">'
-                 f'КИМ 09.02.07-5-2027 · вариант БУ · ПМ.02 (ИТС-31)</text>')
     parts.append("</svg>")
     return "\n".join(parts)
 

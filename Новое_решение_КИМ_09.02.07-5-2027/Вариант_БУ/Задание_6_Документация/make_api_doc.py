@@ -190,23 +190,23 @@ def _paint(paragraph, color, bold=None):
 def apply_design(document):
     navy, blue, grey, white = (RGBColor(0x1F, 0x38, 0x64), RGBColor(0x25, 0x63, 0xEB),
                                RGBColor(0x64, 0x74, 0x8B), RGBColor(0xFF, 0xFF, 0xFF))
-    _shade_paragraph(document.paragraphs[0], "EAF1FF")
-    _paint(document.paragraphs[0], navy, bold=True)
+    _shade_paragraph(document.paragraphs[0], "1E3A8A")
+    _paint(document.paragraphs[0], white, bold=True)
     # Шапки таблиц: тёмно-синяя заливка и белый текст; строки — попеременно.
     for row in document.tables[0].rows[1:2]:
         for cell in row.cells:
-            _shade_cell(cell, "1D4ED8")
+            _shade_cell(cell, "1E3A8A")
             for para in cell.paragraphs:
                 _paint(para, white, bold=True)
     for cell in document.tables[0].rows[0].cells:
         label = cell.paragraphs[0].text.strip()
-        _shade_cell(cell, "1D4ED8" if label == "Базовый URL" else "EAF1FF")
+        _shade_cell(cell, "1E3A8A" if label == "Базовый URL" else "EAF1FF")
         for para in cell.paragraphs:
             _paint(para, white if label == "Базовый URL" else blue, bold=True)
     for i, row in enumerate(document.tables[1].rows):
         for cell in row.cells:
             if i == 0:
-                _shade_cell(cell, "1D4ED8")
+                _shade_cell(cell, "1E3A8A")
                 for para in cell.paragraphs:
                     _paint(para, white, bold=True)
             elif i % 2 == 0:
@@ -216,9 +216,9 @@ def apply_design(document):
         if text == "Коды ответов HTTP":
             _paint(para, blue, bold=True); para.paragraph_format.space_after = Pt(6)
         elif text == "Примеры запросов и ответов":
-            _paint(para, navy, bold=True); _shade_paragraph(para, "EAF1FF")
+            _paint(para, white, bold=True); _shade_paragraph(para, "2563EB")
         elif text.startswith("Пример "):
-            _paint(para, blue, bold=True); _shade_paragraph(para, "EFF6FF")
+            _paint(para, blue, bold=True); _shade_paragraph(para, "DBEAFE")
         elif text.startswith("Сервис из задания 5"):
             _paint(para, grey)
         elif para.runs and para.runs[0].font.name == "Consolas":
