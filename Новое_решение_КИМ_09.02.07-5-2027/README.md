@@ -50,9 +50,8 @@ node server.js        # http://localhost:3007/api/notes
 node test-api.js      # 15 проверок
 ```
 
-Учётные записи задания 4 (придуманы заново, в ТЗ не заданы):
-`director / Director27` — администратор, `petrov / Petrov27` и
-`smirnova / Smirnova27` — пользователи.
+Учётные записи задания 4: `admin / admin123` — администратор,
+`user / user123` — пользователь.
 
 ## Допущения, как и в исходном решении
 

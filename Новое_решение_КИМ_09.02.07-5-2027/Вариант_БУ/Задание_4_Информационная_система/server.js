@@ -51,10 +51,9 @@ function seedAccount(login, password, role) {
   }
 }
 
-// Стартовые записи (придуманы для этого варианта, в ТЗ они не заданы).
-seedAccount('director', 'Director27', 'admin');
-seedAccount('petrov', 'Petrov27', 'user');
-seedAccount('smirnova', 'Smirnova27', 'user');
+// Стартовые записи: администратор admin и пользователь user.
+seedAccount('admin', 'admin123', 'admin');
+seedAccount('user', 'user123', 'user');
 
 const liveSessions = new Map();   // sid -> { accountId, expiresAt }
 const puzzlePasses = new Map();   // token -> { login, expiresAt }
@@ -361,5 +360,5 @@ const webServer = http.createServer(async (req, res) => {
 
 webServer.listen(LISTEN_PORT, () => {
   console.log(`Приложение запущено: http://localhost:${LISTEN_PORT}`);
-  console.log('Администратор: director / Director27; пользователь: petrov / Petrov27');
+  console.log('Администратор: admin / admin123; пользователь: user / user123');
 });
