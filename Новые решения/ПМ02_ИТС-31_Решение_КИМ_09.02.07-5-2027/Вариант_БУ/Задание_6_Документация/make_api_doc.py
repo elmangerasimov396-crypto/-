@@ -25,14 +25,14 @@ def set_cell(cell, text, bold=False, size=10.5):
         if i > 0:
             p.add_run().add_break()
         run = p.add_run(line)
-        run.font.name = "Cambria" if bold else "Calibri"
+        run.font.name = "Georgia" if bold else "Segoe UI"
         run.font.size = Pt(size)
         run.bold = bold
-        run.font.color.rgb = RGBColor(0x43, 0x38, 0xCA) if bold else RGBColor(0x1E, 0x29, 0x3B)
+        run.font.color.rgb = RGBColor(0x9A, 0x34, 0x12) if bold else RGBColor(0x29, 0x25, 0x24)
     p.paragraph_format.space_after = Pt(2)
 
 
-def add_text(doc, text, bold=False, size=12, align="justify", after=4, before=0, font="Calibri"):
+def add_text(doc, text, bold=False, size=12, align="justify", after=4, before=0, font="Segoe UI"):
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(after)
     p.paragraph_format.space_before = Pt(before)
@@ -43,10 +43,10 @@ def add_text(doc, text, bold=False, size=12, align="justify", after=4, before=0,
         "justify": WD_ALIGN_PARAGRAPH.JUSTIFY,
     }[align]
     r = p.add_run(text)
-    r.font.name = ("Cambria" if bold else font)
+    r.font.name = "Georgia" if bold else font
     r.font.size = Pt(size)
     r.bold = bold
-    r.font.color.rgb = RGBColor(0x43, 0x38, 0xCA) if bold else RGBColor(0x1E, 0x29, 0x3B)
+    r.font.color.rgb = RGBColor(0x9A, 0x34, 0x12) if bold else RGBColor(0x29, 0x25, 0x24)
     return p
 
 
@@ -56,14 +56,14 @@ def add_code(doc, text):
     p.paragraph_format.space_after = Pt(6)
     p.paragraph_format.line_spacing = 1.0
     r = p.add_run(text)
-    r.font.name = "Courier New"
+    r.font.name = "Consolas"
     r.font.size = Pt(9)
-    r.font.color.rgb = RGBColor(0x1E, 0x29, 0x3B)
+    r.font.color.rgb = RGBColor(0x44, 0x40, 0x3C)
     _pPr = p._p.get_or_add_pPr()
     _shd = OxmlElement("w:shd")
     _shd.set(qn("w:val"), "clear")
     _shd.set(qn("w:color"), "auto")
-    _shd.set(qn("w:fill"), "EEF2FF")
+    _shd.set(qn("w:fill"), "FFF7ED")
     _pPr.append(_shd)
 
 
@@ -73,7 +73,7 @@ doc = Document(TPL)
 for _para in doc.paragraphs:
     for _run in _para.runs:
         if _run.font.name == "Times New Roman":
-            _run.font.name = "Cambria" if _run.bold else "Calibri"
+            _run.font.name = "Georgia" if _run.bold else "Segoe UI"
         _run.font.color.rgb = (
             RGBColor(0x43, 0x38, 0xCA) if _run.bold else RGBColor(0x1E, 0x29, 0x3B)
         )
@@ -84,7 +84,7 @@ for r in list(p0.runs):
     r._element.getparent().remove(r._element)
 run = p0.add_run("Документация API сервиса заметок")
 run.bold = True
-run.font.name = "Cambria"
+run.font.name = "Georgia"
 run.font.size = Pt(16)
 p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
@@ -209,7 +209,7 @@ def _shade(cell, hex_color):
 
 for _t in (t0, t1):
     for _ci, _cell in enumerate(_t.rows[0].cells):
-        _shade(_cell, "4F46E5")
+        _shade(_cell, "9A3412")
         for _para in _cell.paragraphs:
             for _run in _para.runs:
                 _run.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
@@ -217,7 +217,7 @@ for _t in (t0, t1):
         if _ri == 0:
             continue
         for _cell in _row.cells:
-            _shade(_cell, "EEF2FF" if _ri % 2 == 0 else "FFFFFF")
+            _shade(_cell, "FFEDD5" if _ri % 2 == 0 else "FFFFFF")
 
 doc.save(OUT)
 print("СОЗДАНО:", OUT, os.path.getsize(OUT))

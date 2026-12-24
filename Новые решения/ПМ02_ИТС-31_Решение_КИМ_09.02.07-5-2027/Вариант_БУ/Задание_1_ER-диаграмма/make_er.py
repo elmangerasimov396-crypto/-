@@ -164,16 +164,17 @@ PAD = 8
 
 # Цвета шапок по группам (новый дизайн v2)
 GROUP_COLORS = {
-    "ref": "#312E81",  # справочники — индиго
-    "orders": "#9F1239",  # заказы — пурпурный
-    "prod": "#065F46",  # производство — изумрудный
-    "spec": "#92400E",  # спецификация — янтарный
+    "ref": "#7C3AED",  # справочники — фиолетовый
+    "orders": "#DB2777",  # заказы — розовый
+    "prod": "#0D9488",  # производство — бирюзовый
+    "spec": "#EA580C",  # спецификация — оранжевый
 }
-LINE_SOLID = "#6366F1"
+LINE_SOLID = "#0891B2"
 LINE_DASH = "#94A3B8"
-PK_COLOR = "#E11D48"
-FK_COLOR = "#B45309"
-FONT = "Tahoma, Geneva, Verdana, sans-serif"
+PK_COLOR = "#DC2626"
+FK_COLOR = "#4338CA"
+FONT = "Georgia, 'Times New Roman', serif"
+FONT_SANS = "Segoe UI, Tahoma, Arial, sans-serif"
 MONO = "Courier New, monospace"
 
 
@@ -311,12 +312,26 @@ svg.append(
     % (W, H, W, H)
 )
 svg.append("<defs>")
-svg.append('<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">')
-svg.append('<circle cx="2" cy="2" r="1.2" fill="#CBD5E1"/>')
+svg.append('<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">')
+svg.append('<path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="1"/>')
 svg.append("</pattern>")
+svg.append('<pattern id="grid2" width="200" height="200" patternUnits="userSpaceOnUse">')
+svg.append('<path d="M 200 0 L 0 0 0 200" fill="none" stroke="#CBD5E1" stroke-width="1"/>')
+svg.append("</pattern>")
+svg.append(
+    '<marker id="arrowS" markerWidth="10" markerHeight="8" refX="9" refY="4" '
+    'orient="auto" markerUnits="userSpaceOnUse">'
+    '<path d="M 0 0 L 10 4 L 0 8 Z" fill="#0891B2"/></marker>'
+)
+svg.append(
+    '<marker id="arrowD" markerWidth="10" markerHeight="8" refX="9" refY="4" '
+    'orient="auto" markerUnits="userSpaceOnUse">'
+    '<path d="M 0 0 L 10 4 L 0 8 Z" fill="#94A3B8"/></marker>'
+)
 svg.append("</defs>")
-svg.append('<rect width="%d" height="%d" fill="#F1F5F9"/>' % (W, H))
-svg.append('<rect width="%d" height="%d" fill="url(#dots)"/>' % (W, H))
+svg.append('<rect width="%d" height="%d" fill="#FFFFFF"/>' % (W, H))
+svg.append('<rect width="%d" height="%d" fill="url(#grid)"/>' % (W, H))
+svg.append('<rect width="%d" height="%d" fill="url(#grid2)"/>' % (W, H))
 svg.append(
     '<text x="30" y="30" font-family="%s" font-size="24" font-weight="700" fill="#0F172A">'
     "ER-диаграмма ИС учёта заказов (3НФ)</text>" % FONT
@@ -324,38 +339,42 @@ svg.append(
 svg.append(
     '<text x="30" y="52" font-family="%s" font-size="11.5" fill="#475569">'
     "КИМ 09.02.07-5-2027, вариант БУ, задание 1 · PK — первичный ключ, FK — внешний ключ, "
-    "1:N — связь «один ко многим»</text>" % FONT
+    "1:N — связь «один ко многим»</text>" % FONT_SANS
 )
-svg.append('<line x1="30" y1="64" x2="1630" y2="64" stroke="#C7D2FE" stroke-width="2"/>')
+svg.append('<line x1="30" y1="64" x2="1630" y2="64" stroke="#0891B2" stroke-width="2"/>')
 
 # Коннекторы (под боксами)
 for a, b, pts, label, color, dash in rels:
     d = "M " + " L ".join("%d %d" % (x, y) for x, y in pts)
     da = (' stroke-dasharray="%s"' % dash) if dash else ""
-    svg.append('<path d="%s" fill="none" stroke="%s" stroke-width="2"%s/>' % (d, color, da))
-    for x, y in (pts[0], pts[-1]):
-        svg.append('<circle cx="%d" cy="%d" r="3.5" fill="%s"/>' % (x, y, color))
+    marker = ' marker-end="url(#arrowD)"' if dash else ' marker-end="url(#arrowS)"'
+    svg.append(
+        '<path d="%s" fill="none" stroke="%s" stroke-width="2"%s%s/>' % (d, color, da, marker)
+    )
+    x0, y0 = pts[0]
+    svg.append('<circle cx="%d" cy="%d" r="3.5" fill="%s"/>' % (x0, y0, color))
     idx, vertical = longest_segment(pts)
     (x1, y1), (x2, y2) = pts[idx], pts[idx + 1]
     mx, my = (x1 + x2) // 2, (y1 + y2) // 2
-    rect_w = 8 * len(label) + 6
+    rect_w = 8 * len(label) + 8
+    label_fg = "#64748B" if dash else color
     if vertical:
         # Подпись вдоль вертикального сегмента (повёрнута на 90°)
         svg.append(
             '<g transform="rotate(-90 %d %d)">'
-            '<rect x="%d" y="%d" width="%d" height="14" rx="3" fill="#FFFFFF" opacity="0.95"/>'
+            '<rect x="%d" y="%d" width="%d" height="16" rx="7" fill="#ECFEFF"/>'
             '<text x="%d" y="%d" font-family="%s" font-size="10" fill="%s" text-anchor="middle">%s</text>'
             "</g>"
-            % (mx, my, mx - rect_w // 2, my - 7, rect_w, mx, my + 3.5, FONT, color, esc(label))
+            % (mx, my, mx - rect_w // 2, my - 8, rect_w, mx, my + 3.5, FONT, label_fg, esc(label))
         )
     else:
         svg.append(
-            '<rect x="%d" y="%d" width="%d" height="14" rx="3" fill="#FFFFFF" opacity="0.95"/>'
-            % (mx - rect_w // 2, my - 7, rect_w)
+            '<rect x="%d" y="%d" width="%d" height="16" rx="7" fill="#ECFEFF"/>'
+            % (mx - rect_w // 2, my - 8, rect_w)
         )
         svg.append(
             '<text x="%d" y="%d" font-family="%s" font-size="10" fill="%s" text-anchor="middle">%s</text>'
-            % (mx, my + 3.5, FONT, color, esc(label))
+            % (mx, my + 3.5, FONT, label_fg, esc(label))
         )
 
 # Боксы
@@ -365,13 +384,13 @@ for key, e in entities.items():
     header = GROUP_COLORS[e["group"]]
     svg.append("<g>")
     svg.append(
-        '<rect x="%d" y="%d" width="%d" height="%d" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>'
+        '<rect x="%d" y="%d" width="%d" height="%d" rx="12" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>'
         % (x, y, w, h)
     )
     # Шапка со скруглёнными верхними углами
     svg.append(
-        '<path d="M %d %d a 6 6 0 0 1 6 -6 h %d a 6 6 0 0 1 6 6 v %d h %d z" fill="%s"/>'
-        % (x, y + 6, w - 12, HEADER_H - 6, -w, header)
+        '<path d="M %d %d a 12 12 0 0 1 12 -12 h %d a 12 12 0 0 1 12 12 v %d h %d z" fill="%s"/>'
+        % (x, y + 12, w - 24, HEADER_H - 12, -w, header)
     )
     svg.append(
         '<text x="%d" y="%d" font-family="%s" font-size="11.5" font-weight="700" fill="#FFFFFF">%s</text>'
@@ -401,14 +420,14 @@ for key, e in entities.items():
             )
     svg.append("</g>")
 
-# Легенда (правый нижний угол)
-lx, ly = 1330, 955
+# Легенда (левый нижний угол)
+lx, ly = 30, 955
 svg.append(
-    '<rect x="%d" y="%d" width="320" height="62" rx="6" fill="#FFFFFF" stroke="#C7D2FE"/>'
+    '<rect x="%d" y="%d" width="320" height="62" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>'
     % (lx, ly)
 )
 svg.append(
-    '<text x="%d" y="%d" font-family="%s" font-size="11" font-weight="700" fill="#312E81">Обозначения</text>'
+    '<text x="%d" y="%d" font-family="%s" font-size="11" font-weight="700" fill="#0F172A">Обозначения</text>'
     % (lx + 10, ly + 18, FONT)
 )
 svg.append(
@@ -431,7 +450,7 @@ html = (
 <title>ER-диаграмма — КИМ 09.02.07-5-2027</title>
 <style>
 @page { size: A3 landscape; margin: 8mm; }
-body { margin: 0; background: #F1F5F9; }
+body { margin: 0; background: #F8FAFC; }
 svg { width: 100%; height: auto; }
 </style></head><body>
 """
