@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "КИМ 09.02.07-5-2027 — Задание 5. API заметок",
+    "description": "Коллекция запросов и тестов для API GET /api/notes. Проверяются статусы 200, 400, 500 и валидность JSON.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3005"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. GET /api/notes — успешный ответ (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Ответ является валидным JSON', function () { pm.response.to.be.json; });",
+              "const data = pm.response.json();",
+              "pm.test('Ответ — массив', function () { pm.expect(Array.isArray(data)).to.eql(true); });",
+              "pm.test('В массиве есть заметки', function () { pm.expect(data.length).to.be.above(0); });",
+              "pm.test('Поля преобразованы по правилам', function () {",
+              "  const n = data[0];",
+              "  pm.expect(n).to.have.property('id');",
+              "  pm.expect(n).to.have.property('title_user');",
+              "  pm.expect(n).to.have.property('content');",
+              "  pm.expect(n).to.have.property('formatted_date');",
+              "  pm.expect(n.title_user).to.match(/^.+ - .+$/);",
+              "  pm.expect(n.formatted_date).to.match(/^\\d{2}\\.\\d{2}\\.\\d{4}$/);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/notes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "notes"]
+        }
+      }
+    },
+    {
+      "name": "02. GET /api/notes?id=2 — фильтр по id (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Ответ является валидным JSON', function () { pm.response.to.be.json; });",
+              "const data = pm.response.json();",
+              "pm.test('Вернулась одна заметка с id=2', function () {",
+              "  pm.expect(Array.isArray(data)).to.eql(true);",
+              "  pm.expect(data.length).to.eql(1);",
+              "  pm.expect(data[0].id).to.eql(2);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/notes?id=2",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "notes"],
+          "query": [{"key": "id", "value": "2"}]
+        }
+      }
+    },
+    {
+      "name": "03. GET /api/notes?id=999 — пустой массив (200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Статус 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Ответ является валидным JSON', function () { pm.response.to.be.json; });",
+              "const data = pm.response.json();",
+              "pm.test('Возвращён пустой массив', function () {",
+              "  pm.expect(Array.isArray(data)).to.eql(true);",
+              "  pm.expect(data.length).to.eql(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/notes?id=999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "notes"],
+          "query": [{"key": "id", "value": "999"}]
+        }
+      }
+    },
+    {
+      "name": "04. GET /api/notes?id=abc — некорректный параметр (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Статус 400', function () { pm.response.to.have.status(400); });",
+              "pm.test('Ответ является валидным JSON', function () { pm.response.to.be.json; });",
+              "const data = pm.response.json();",
+              "pm.test('Есть сообщение об ошибке', function () { pm.expect(data.error).to.be.a('string'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/notes?id=abc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "notes"],
+          "query": [{"key": "id", "value": "abc"}]
+        }
+      }
+    },
+    {
+      "name": "05. GET /api/notes — внутренняя ошибка (500)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Статус 500', function () { pm.response.to.have.status(500); });",
+              "pm.test('Ответ является валидным JSON', function () { pm.response.to.be.json; });",
+              "const data = pm.response.json();",
+              "pm.test('Есть сообщение об ошибке', function () { pm.expect(data.error).to.be.a('string'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Simulate-Error",
+            "value": "1",
+            "description": "Служебный заголовок для имитации внутренней ошибки при тестировании"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/notes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "notes"]
+        }
+      }
+    }
+  ]
+}

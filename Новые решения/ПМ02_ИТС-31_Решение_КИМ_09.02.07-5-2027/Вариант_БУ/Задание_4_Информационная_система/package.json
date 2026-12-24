@@ -1,0 +1,12 @@
+{
+  "name": "kim-09-02-07-task4-auth-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Задание 4 КИМ 09.02.07-5-2027: авторизация, пазл-капча, блокировка, админ-панель",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

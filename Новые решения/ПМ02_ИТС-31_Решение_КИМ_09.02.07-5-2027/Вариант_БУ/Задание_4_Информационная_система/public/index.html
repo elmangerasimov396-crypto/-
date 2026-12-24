@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Авторизация — Информационная система</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="brand">
+        <div class="logo">ИС</div>
+        <div>
+          <h1>Информационная система</h1>
+          <p class="subtitle">Вход в систему учёта заказов</p>
+        </div>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <span>Логин</span>
+          <input id="login" name="login" type="text" autocomplete="username" placeholder="Введите логин" required>
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Введите пароль" required>
+        </label>
+
+        <div class="captcha">
+          <div class="captcha-head">
+            <span>Проверка «Собери картинку»</span>
+            <span class="hint">Нажмите на две части, чтобы поменять их местами</span>
+          </div>
+          <div id="puzzle" class="puzzle" aria-label="Пазл из четырёх фрагментов"></div>
+          <button type="button" id="checkCaptcha" class="btn secondary">Проверить пазл</button>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn primary" disabled>Войти</button>
+      </form>
+
+      <div id="message" class="message" role="alert"></div>
+      <p class="footer-note">Тестовые учётные записи: <b>admin / admin123</b> (администратор), <b>user / user123</b> (пользователь)</p>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — Информационная система</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="brand">
+        <div class="logo">ИС</div>
+        <div>
+          <h1>Личный кабинет</h1>
+          <p class="subtitle">Информационная система учёта заказов</p>
+        </div>
+      </div>
+      <p id="welcome" style="font-size:15px;line-height:1.6">Загрузка данных пользователя…</p>
+      <p style="font-size:13px;color:#8b7e6f;line-height:1.5">Вы вошли как пользователь системы. Доступ к управлению учётными записями имеет только администратор.</p>
+      <p style="margin-top:18px"><a href="#" id="logout" class="link">Выйти из системы</a></p>
+    </div>
+  </div>
+  <script>
+    async function load() {
+      try {
+        const res = await fetch('/api/me');
+        if (res.status === 401) { window.location.href = '/'; return; }
+        const me = await res.json();
+        document.getElementById('welcome').innerHTML =
+          'Здравствуйте, <b>' + me.login + '</b>! Роль: <b>' +
+          (me.role === 'admin' ? 'администратор' : 'пользователь') + '</b>.';
+      } catch (e) {
+        document.getElementById('welcome').textContent = 'Не удалось получить данные пользователя.';
+      }
+    }
+    document.getElementById('logout').addEventListener('click', async (ev) => {
+      ev.preventDefault();
+      try { await fetch('/api/logout', { method: 'POST' }); } catch (e) {}
+      window.location.href = '/';
+    });
+    load();
+  </script>
+</body>
+</html>

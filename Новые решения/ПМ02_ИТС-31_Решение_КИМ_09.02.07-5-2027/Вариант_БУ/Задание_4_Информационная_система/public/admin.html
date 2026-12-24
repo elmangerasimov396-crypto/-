@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Администратор — Информационная система</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="card wide">
+      <div class="topbar">
+        <div>
+          <h2>Панель администратора</h2>
+          <div class="user">Пользователи системы и управление доступом</div>
+        </div>
+        <div class="user">
+          <span id="me">…</span> · <a href="#" id="logout" class="link">Выйти</a>
+        </div>
+      </div>
+
+      <form id="addForm" class="row" novalidate>
+        <label class="field">
+          <span>Логин нового пользователя</span>
+          <input id="newLogin" type="text" placeholder="например, ivanov" required>
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input id="newPassword" type="password" placeholder="не менее 4 символов" required>
+        </label>
+        <label class="field" style="max-width:170px">
+          <span>Роль</span>
+          <select id="newRole">
+            <option value="user">Пользователь</option>
+            <option value="admin">Администратор</option>
+          </select>
+        </label>
+        <button type="submit" class="btn primary" style="width:auto">Добавить</button>
+      </form>
+
+      <div id="message" class="message" role="alert"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Логин</th><th>Роль</th><th>Статус</th><th>Ошибок входа</th><th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <script src="/admin.js"></script>
+</body>
+</html>
