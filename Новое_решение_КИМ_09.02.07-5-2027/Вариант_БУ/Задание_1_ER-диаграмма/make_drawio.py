@@ -5,11 +5,11 @@
 Результат рядом с файлом: ER-диаграмма.drawio — открывается в draw.io
 (File -> Open) или перетаскиванием на страницу app.diagrams.net.
 
-Файл намеренно сделан простым и совместимым: каждая таблица — один
-блок со скруглёнными углами и HTML-содержимым (шапка таблицы и строки
-полей внутри), связи — ортогональные линии между блоками с подписью
-1:N и точками излома из маршрутов make_er.py. Сущности, поля и связи
-берутся из make_er.py (те же данные, что у HTML- и PDF-версий).
+Диаграмма намеренно простая, без оформления: чёрный текст на белом,
+прямоугольные блоки таблиц с названием и полями (тип и пометка PK/FK
+обычным текстом), тонкие чёрные ортогональные линии связей 1:N между
+блоками. Сущности, поля и связи берутся из make_er.py (те же данные,
+что у HTML- и PDF-версий), точки излома линий — из маршрутов ROUTES.
 """
 import os
 import sys
@@ -23,35 +23,23 @@ import make_er as er
 
 DRAWIO_OUT = os.path.join(HERE, "ER-диаграмма.drawio")
 
-PK_RED, FK_GREEN = "#b91c1c", "#047857"
-PK_BG, FK_BG = "#fee2e2", "#d1fae5"
-HEADER_H = 36
-
 
 def entity_height(ent):
-    return HEADER_H + er.ROW_H * len(ent.fields)
+    return er.HEAD_H + er.ROW_H * len(ent.fields)
 
 
 def entity_label(ent):
-    """HTML-содержимое блока таблицы: градиентная шапка и строки полей."""
+    """HTML-содержимое блока таблицы: название и plain-список полей."""
     rows = []
-    for i, (name, ftype, mark) in enumerate(ent.fields):
-        color = PK_RED if mark == "PK" else (FK_GREEN if mark == "FK" else "#0f172a")
-        weight = "700" if mark else "400"
-        pill = ""
-        if mark:
-            bg = PK_BG if mark == "PK" else FK_BG
-            pill = (f'<span style="color:{color};font-weight:700;background:{bg};'
-                    f'border-radius:8px;padding:1px 7px">{mark}</span>')
-        row_bg = "#f1f5f9" if i % 2 == 1 else "#ffffff"
+    for name, ftype, mark in ent.fields:
+        suffix = f' <b>{escape(mark)}</b>' if mark else ""
         rows.append(
-            f'<div style="display:flex;justify-content:space-between;align-items:center;'
-            f'padding:3px 8px;background:{row_bg};border-top:1px solid #e2e8f0">'
-            f'<span><span style="color:{color};font-weight:{weight}">{escape(name)}</span>'
-            f'<span style="color:#64748b"> · {escape(ftype)}</span></span>{pill}</div>')
-    return ('<div style="border-radius:6px;overflow:hidden;text-align:left">'
-            '<div style="background:linear-gradient(90deg,#1e3a8a,#2563eb,#7c3aed);'
-            f'color:#ffffff;font-weight:700;font-size:12px;padding:8px">{escape(ent.title)}</div>'
+            f'<div style="height:{er.ROW_H}px;box-sizing:border-box;'
+            f'padding:4px 6px">{escape(name)} · {escape(ftype)}{suffix}</div>')
+    return ('<div style="text-align:left">'
+            f'<div style="height:{er.HEAD_H}px;box-sizing:border-box;text-align:center;'
+            'font-weight:700;font-size:12px;padding:10px 4px;'
+            f'border-bottom:1px solid #000000">{escape(ent.title)}</div>'
             + "".join(rows) + '</div>')
 
 
@@ -67,7 +55,7 @@ def build_model():
     ET.SubElement(root, "mxCell", {"id": "0"})
     ET.SubElement(root, "mxCell", {"id": "1", "parent": "0"})
 
-    def cell(cid, value="", style="", vertex="1", parent="1",
+    def cell(cid, value="", style="", parent="1",
              source="", target="", x=None, y=None, w=None, h=None, points=None):
         attrs = {"id": cid, "value": value, "style": style, "parent": parent}
         if source or target:
@@ -75,7 +63,7 @@ def build_model():
             attrs["source"] = source
             attrs["target"] = target
         else:
-            attrs["vertex"] = vertex
+            attrs["vertex"] = "1"
         c = ET.SubElement(root, "mxCell", attrs)
         geo_attrs = {"x": str(x), "y": str(y), "width": str(w), "height": str(h)} \
             if x is not None else {"relative": "1", "as": "geometry"}
@@ -86,19 +74,12 @@ def build_model():
                 ET.SubElement(arr, "mxPoint", {"x": str(px), "y": str(py)})
         return c
 
-    # Полотно и верхняя градиентная полоса (как на HTML/PDF-листе).
-    cell("bg", "", "rounded=0;fillColor=#f8fafc;strokeColor=none;strokeWidth=0;",
-         x=0, y=0, w=er.CANVAS_W, h=er.CANVAS_TOP)
-    cell("top_strip", "",
-         "rounded=0;fillColor=#2563eb;gradientColor=#7c3aed;gradientDirection=east;strokeColor=none;strokeWidth=0;",
-         x=0, y=0, w=er.CANVAS_W, h=10)
-
-    # Таблицы: по одному блоку на сущность.
+    # Таблицы: по одному белому прямоугольному блоку на сущность.
     for ent in er.ENTITIES:
-        style = ("rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#ffffff;"
-                 "strokeColor=#94a3b8;strokeWidth=1.2;verticalAlign=top;align=left;"
+        style = ("rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;"
+                 "strokeColor=#000000;strokeWidth=1;verticalAlign=top;align=left;"
                  "spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;"
-                 "overflow=hidden;dropShadow=1;fontFamily=Arial;")
+                 "overflow=hidden;fontFamily=Arial;fontSize=11;fontColor=#000000;")
         cell(f"ent_{ent.key}", entity_label(ent), style,
              x=ent.x, y=ent.y + er.TITLE_SHIFT, w=ent.w, h=entity_height(ent))
 
@@ -121,15 +102,14 @@ def build_model():
         frac = (pt[1] - y0) / entity_height(ent)
         return f"ent_{ent.key}", side, round(frac, 4)
 
-    # Связи: ортогональные линии между блоками, точки излома — из ROUTES.
-    for n, (label, (color, dash), pts) in enumerate(er.ROUTES):
+    # Связи: тонкие чёрные ортогональные линии, точки излома — из ROUTES.
+    for n, (label, (_color, _dash), pts) in enumerate(er.ROUTES):
         src_id, exit_x, exit_y = endpoint(pts[0], prefer_right=True)
         dst_id, entry_x, entry_y = endpoint(pts[-1], prefer_right=False)
-        dashed = ";dashed=1" if dash else ""
         style = ("edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;"
-                 "jettySize=auto;html=1;strokeWidth=1.6;endArrow=none;startArrow=none;"
-                 f"strokeColor={color}{dashed};fontFamily=Arial;fontSize=10;"
-                 f"fontColor={color};labelBackgroundColor=#ffffff;"
+                 "jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;"
+                 "strokeColor=#000000;fontFamily=Arial;fontSize=10;"
+                 "fontColor=#000000;labelBackgroundColor=#ffffff;"
                  f"exitX={exit_x};exitY={exit_y};entryX={entry_x};entryY={entry_y};")
         cell(f"edge_{n}", label, style, source=src_id, target=dst_id,
              points=pts[1:-1])
