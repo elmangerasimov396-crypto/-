@@ -10,6 +10,7 @@ from collections import namedtuple
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HTML_OUT = os.path.join(HERE, "ER-диаграмма.html")
+HTML_RU_OUT = os.path.join(HERE, "ER-диаграмма-RU.html")
 
 # --- геометрия холста и оформление (не меняются) ---
 CANVAS_W, CANVAS_TOP = 1660, 1080
@@ -128,12 +129,150 @@ ROUTES = [
 # На самой диаграмме нет названия сверху, поясняющих надписей про ключи,
 # легенды и реквизитов внизу (пояснения живут в README задания).
 
+# --- Русская версия: те же таблицы и расстановка, названия полей на русском ---
+RU_ENTITIES = [
+    Entity("meas", "Единицы_измерения", 30, 44, 356, [
+        ("ID_единицы_измерения", "INT", "PK"),
+        ("Наименование", "STR", "")]),
+    Entity("nom", "Номенклатура", 30, 292, 384, [
+        ("ID_позиции", "INT", "PK"),
+        ("ID_единицы_измерения", "INT", "FK"),
+        ("Артикул", "STR", ""),
+        ("Наименование", "STR", ""),
+        ("Код_производства", "STR", ""),
+        ("Вид_позиции", "STR", "")]),
+    Entity("price", "Расценки", 30, 540, 370, [
+        ("ID_расценки", "INT", "PK"),
+        ("ID_позиции", "INT", "FK"),
+        ("Дата_действия", "STR", ""),
+        ("Валюта", "STR", ""),
+        ("Цена_за_единицу", "NUM", "")]),
+    Entity("partner", "Контрагенты", 30, 740, 384, [
+        ("ID_контрагента", "INT", "PK"),
+        ("ИНН", "STR", ""),
+        ("Наименование", "STR", ""),
+        ("Роль_контрагента", "STR", ""),
+        ("Адрес", "STR", ""),
+        ("Телефон", "STR", ""),
+        ("Код_источника", "STR", "")]),
+    Entity("comp", "Состав_изделия", 648, 44, 408, [
+        ("ID_строки_спецификации", "INT", "PK"),
+        ("ID_изделия", "INT", "FK"),
+        ("ID_компонента", "INT", "FK"),
+        ("ID_единицы_измерения", "INT", "FK"),
+        ("Норма_времени", "NUM", ""),
+        ("Количество", "NUM", ""),
+        ("Вид_строки", "STR", "")]),
+    Entity("buyer", "Заказ_покупателя", 648, 292, 392, [
+        ("ID_заказа_покупателя", "INT", "PK"),
+        ("ID_исполнителя", "INT", "FK"),
+        ("ID_покупателя", "INT", "FK"),
+        ("Номер_документа", "STR", ""),
+        ("Сумма_документа", "NUM", ""),
+        ("Дата_документа", "STR", "")]),
+    Entity("work", "Заказ_на_производство", 648, 540, 404, [
+        ("ID_заказа_на_производство", "INT", "PK"),
+        ("ID_изделия", "INT", "FK"),
+        ("ID_единицы_измерения", "INT", "FK"),
+        ("Дата_начала", "STR", ""),
+        ("Номер_документа", "STR", ""),
+        ("Количество", "NUM", ""),
+        ("Подразделение", "STR", "")]),
+    Entity("mat", "Расход_материалов", 1236, 44, 372, [
+        ("ID_строки_расхода", "INT", "PK"),
+        ("ID_заказа_на_производство", "INT", "FK"),
+        ("ID_позиции", "INT", "FK"),
+        ("ID_единицы_измерения", "INT", "FK"),
+        ("Количество", "NUM", "")]),
+    Entity("ops", "Технологические_операции", 1236, 292, 372, [
+        ("ID_строки_операции", "INT", "PK"),
+        ("ID_заказа_на_производство", "INT", "FK"),
+        ("ID_операции", "INT", "FK"),
+        ("ID_единицы_измерения", "INT", "FK"),
+        ("Количество", "NUM", "")]),
+    Entity("lines", "Строка_заказа_покупателя", 1236, 540, 388, [
+        ("ID_строки_заказа", "INT", "PK"),
+        ("ID_заказа_покупателя", "INT", "FK"),
+        ("ID_позиции", "INT", "FK"),
+        ("Сумма_скидки", "NUM", ""),
+        ("Цена_за_единицу", "NUM", ""),
+        ("Сумма_строки", "NUM", ""),
+        ("Количество", "NUM", "")]),
+]
+
+# Связи русской версии по тем же каналам, что у draw.io-варианта.
+# Пунктиром — ссылки на справочник единиц измерения.
+RU_ROUTES = [
+    ("1:М", DASHED, [right_edge("meas", 0), (448, row_y("meas", 0)),
+                     (448, row_y("nom", 1)), right_edge("nom", 1)]),
+    ("1:М", DASHED, [right_edge("meas", 1), (466, row_y("meas", 1)),
+                     (466, row_y("comp", 3)), left_edge("comp", 3)]),
+    ("1:М", BLUE, [right_edge("nom", 3), (484, row_y("nom", 3)),
+                   (484, row_y("price", 1)), right_edge("price", 1)]),
+    ("1:М (изделие)", BLUE, [right_edge("nom", 0), (502, row_y("nom", 0)),
+                             (502, row_y("comp", 1)), left_edge("comp", 1)]),
+    ("1:М (компонент)", BLUE, [right_edge("nom", 0), (520, row_y("nom", 0)),
+                               (520, row_y("comp", 2)), left_edge("comp", 2)]),
+    ("1:М", BLUE, [right_edge("partner", 0), (538, row_y("partner", 0)),
+                   (538, row_y("buyer", 1)), left_edge("buyer", 1)]),
+    ("1:М", BLUE, [right_edge("partner", 0), (556, row_y("partner", 0)),
+                   (556, row_y("buyer", 2)), left_edge("buyer", 2)]),
+    ("1:М", BLUE, [right_edge("buyer", 0), (1078, row_y("buyer", 0)),
+                   (1078, row_y("lines", 1)), left_edge("lines", 1)]),
+    ("1:М", BLUE, [right_edge("nom", 0), (574, row_y("nom", 0)), (574, 1012),
+                   (1132, 1012), (1132, row_y("lines", 2)), left_edge("lines", 2)]),
+    ("1:М", BLUE, [right_edge("nom", 0), (592, row_y("nom", 0)),
+                   (592, row_y("work", 1)), left_edge("work", 1)]),
+    ("1:М", BLUE, [right_edge("nom", 0), (610, row_y("nom", 0)), (610, 62),
+                   (1150, 62), (1150, row_y("mat", 2)), left_edge("mat", 2)]),
+    ("1:М", BLUE, [right_edge("nom", 0), (628, row_y("nom", 0)), (628, 1040),
+                   (1168, 1040), (1168, row_y("ops", 2)), left_edge("ops", 2)]),
+    ("1:М", BLUE, [right_edge("work", 0), (1096, row_y("work", 0)),
+                   (1096, row_y("mat", 1)), left_edge("mat", 1)]),
+    ("1:М", BLUE, [right_edge("work", 0), (1114, row_y("work", 0)),
+                   (1114, row_y("ops", 1)), left_edge("ops", 1)]),
+    ("1:М", DASHED, [left_edge("meas", 0), (14, row_y("meas", 0)), (14, 1028),
+                     (610, 1028), (610, row_y("work", 2)), left_edge("work", 2)]),
+    ("1:М", DASHED, [left_edge("meas", 1), (22, row_y("meas", 1)), (22, 1064),
+                     (1186, 1064), (1186, row_y("mat", 3)), left_edge("mat", 3)]),
+    ("1:М", DASHED, [left_edge("meas", 1), (8, row_y("meas", 1)), (8, 1052),
+                     (1204, 1052), (1204, row_y("ops", 3)), left_edge("ops", 3)]),
+]
+
+
+def type_dx(ent):
+    """Сдвиг колонки типов: 162 для английских имен, шире для длинных русских."""
+    longest = max((len(name) for name, _t, _m in ent.fields), default=0)
+    return min(max(162, int(longest * 6.9) + 14), ent.w - 92)
+
+
+def label_positions(routes):
+    """Позиции подписей связей; совпадающие подписи (линии из одной точки)
+    сдвигаются вверх, чтобы не налезать друг на друга. None — без подписи."""
+    placed, out = [], []
+    for _label, _style, pts in routes:
+        if pts[0][0] <= 30:
+            out.append(None)
+            continue
+        (x1, y1), (x2, y2) = pts[0], pts[1]
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        for _ in range(6):
+            if any(abs(mx - px) < 86 and abs(my - py) < 16 for px, py in placed):
+                my -= 18
+            else:
+                break
+        placed.append((mx, my))
+        out.append((mx, my))
+    return out
+
 
 def esc(text):
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def build_svg():
+def build_svg(entities=None, routes=None):
+    entities = ENTITIES if entities is None else entities
+    routes = ROUTES if routes is None else routes
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS_W}" height="{CANVAS_TOP}" '
         f'viewBox="0 0 {CANVAS_W} {CANVAS_TOP}">',
@@ -155,12 +294,12 @@ def build_svg():
         f'<rect x="0" y="0" width="{CANVAS_W}" height="10" fill="url(#topStrip)"/>',
     ]
     # Линии связей рисуем первыми: блоки перекроют их концы у рамок.
-    for label, (color, dash), pts in ROUTES:
+    for label, (color, dash), pts in routes:
         d = "M " + " L ".join(f"{x} {y}" for x, y in pts)
         da = f' stroke-dasharray="{dash}"' if dash else ""
         parts.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="1.8"{da}/>')
     # Блоки сущностей.
-    for e in ENTITIES:
+    for e in entities:
         y0 = e.y + TITLE_SHIFT
         h = height_of(e)
         parts.append("<g>")
@@ -179,7 +318,7 @@ def build_svg():
             bold = "700" if mark else "400"
             parts.append(f'<text x="{e.x + 8}" y="{fy + 17}" font-family="Consolas, monospace" '
                          f'font-size="11.5" font-weight="{bold}" fill="{col}">{esc(name)}</text>')
-            parts.append(f'<text x="{e.x + 162}" y="{fy + 17}" font-family="Consolas, monospace" '
+            parts.append(f'<text x="{e.x + type_dx(e)}" y="{fy + 17}" font-family="Consolas, monospace" '
                          f'font-size="10.5" fill="#475569">{esc(ftype)}</text>')
             if mark:
                 pill = "#fee2e2" if mark == "PK" else "#d1fae5"
@@ -190,31 +329,36 @@ def build_svg():
                              f'text-anchor="middle">{mark}</text>')
         parts.append("</g>")
     # Точки на концах связей и подписи поверх блоков.
-    for label, (color, _dash), pts in ROUTES:
+    for (label, (color, _dash), pts), pos in zip(routes, label_positions(routes)):
         for x, y in (pts[0], pts[-1]):
             parts.append(f'<circle cx="{x}" cy="{y}" r="3.2" fill="{color}"/>')
-        if pts[0][0] <= 30:
-            continue  # подписи левых пунктирных связей закрывали бы поля meas_units
-        (x1, y1), (x2, y2) = pts[0], pts[1]
-        mx, my = (x1 + x2) // 2, (y1 + y2) // 2
-        parts.append(f'<rect x="{mx - 3}" y="{my - 12}" width="{8 * len(label) + 6}" '
+        if pos is None:
+            continue  # подписи левых пунктирных связей закрывали бы поля справочника
+        mx, my = pos
+        parts.append(f'<rect x="{mx - 3:g}" y="{my - 12:g}" width="{8 * len(label) + 6}" '
                      f'height="15" rx="3" fill="#ffffff" opacity="0.92"/>')
-        parts.append(f'<text x="{mx}" y="{my}" font-family="Segoe UI, Arial" '
+        parts.append(f'<text x="{mx:g}" y="{my:g}" font-family="Segoe UI, Arial" '
                      f'font-size="10" fill="{color}">{esc(label)}</text>')
     parts.append("</svg>")
     return "\n".join(parts)
 
 
-def main():
+def write_html(path, title, entities, routes):
     html = ('<!DOCTYPE html>\n<html lang="ru"><head><meta charset="utf-8">\n'
-            "<title>ER-диаграмма — КИМ 09.02.07-5-2027</title>\n<style>\n"
+            f"<title>{title}</title>\n<style>\n"
             "@page { size: A3 landscape; margin: 10mm; }\n"
             "body { margin: 0; background: #ffffff; }\n"
             "svg { width: 100%; height: auto; }\n</style></head><body>\n"
-            + build_svg() + "\n</body></html>")
-    with open(HTML_OUT, "w", encoding="utf-8") as fh:
+            + build_svg(entities, routes) + "\n</body></html>")
+    with open(path, "w", encoding="utf-8") as fh:
         fh.write(html)
-    print("СОЗДАНО:", HTML_OUT)
+    print("СОЗДАНО:", path)
+
+
+def main():
+    write_html(HTML_OUT, "ER-диаграмма — КИМ 09.02.07-5-2027", ENTITIES, ROUTES)
+    write_html(HTML_RU_OUT, "ER-диаграмма (русская версия) — КИМ 09.02.07-5-2027",
+               RU_ENTITIES, RU_ROUTES)
 
 
 if __name__ == "__main__":

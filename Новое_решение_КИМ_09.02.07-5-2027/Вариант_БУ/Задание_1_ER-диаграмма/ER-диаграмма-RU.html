@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>ER-диаграмма (русская версия) — КИМ 09.02.07-5-2027</title>
+<style>
+@page { size: A3 landscape; margin: 10mm; }
+body { margin: 0; background: #ffffff; }
+svg { width: 100%; height: auto; }
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1080" viewBox="0 0 1660 1080">
+<defs><linearGradient id="topStrip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><linearGradient id="entityGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e3a8a"/><stop offset="0.55" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#dbe4f0"/></pattern><filter id="boxShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/></filter></defs>
+<rect width="1660" height="1080" fill="#f8fafc"/>
+<rect width="1660" height="1080" fill="url(#dots)"/>
+<rect x="0" y="0" width="1660" height="10" fill="url(#topStrip)"/>
+<path d="M 386 128 L 448 128 L 448 401 L 414 401" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+<path d="M 386 153 L 466 153 L 466 203 L 648 203" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+<path d="M 414 451 L 484 451 L 484 649 L 400 649" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 414 376 L 502 376 L 502 153 L 648 153" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 414 376 L 520 376 L 520 178 L 648 178" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 414 824 L 538 824 L 538 401 L 648 401" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 414 824 L 556 824 L 556 426 L 648 426" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 1040 376 L 1078 376 L 1078 649 L 1236 649" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 414 376 L 574 376 L 574 1012 L 1132 1012 L 1132 674 L 1236 674" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 414 376 L 592 376 L 592 649 L 648 649" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 414 376 L 610 376 L 610 62 L 1150 62 L 1150 178 L 1236 178" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 414 376 L 628 376 L 628 1040 L 1168 1040 L 1168 426 L 1236 426" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 1052 624 L 1096 624 L 1096 153 L 1236 153" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 1052 624 L 1114 624 L 1114 401 L 1236 401" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 30 128 L 14 128 L 14 1028 L 610 1028 L 610 674 L 648 674" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+<path d="M 30 153 L 22 153 L 22 1064 L 1186 1064 L 1186 203 L 1236 203" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+<path d="M 30 153 L 8 153 L 8 1052 L 1204 1052 L 1204 451 L 1236 451" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+<g>
+<rect x="30" y="78" width="356" height="96" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#boxShadow)"/>
+<path d="M 30 78 h 356 a 9 9 0 0 1 9 9 v 29 h -356 z" fill="url(#entityGrad)"/>
+<text x="38" y="102" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">Единицы_измерения</text>
+<text x="38" y="133" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">ID_единицы_измерения</text>
+<text x="192" y="133" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="352" y="120" width="26" height="17" rx="8.5" fill="#fee2e2"/>
+<text x="365" y="133" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">PK</text>
+<rect x="31" y="141" width="354" height="25" fill="#f1f5f9"/>
+<text x="38" y="158" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Наименование</text>
+<text x="192" y="158" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+</g>
+<g>
+<rect x="30" y="326" width="384" height="196" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#boxShadow)"/>
+<path d="M 30 326 h 384 a 9 9 0 0 1 9 9 v 29 h -384 z" fill="url(#entityGrad)"/>
+<text x="38" y="350" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">Номенклатура</text>
+<text x="38" y="381" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">ID_позиции</text>
+<text x="192" y="381" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="380" y="368" width="26" height="17" rx="8.5" fill="#fee2e2"/>
+<text x="393" y="381" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">PK</text>
+<rect x="31" y="389" width="382" height="25" fill="#f1f5f9"/>
+<text x="38" y="406" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_единицы_измерения</text>
+<text x="192" y="406" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="380" y="393" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="393" y="406" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<text x="38" y="431" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Артикул</text>
+<text x="192" y="431" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+<rect x="31" y="439" width="382" height="25" fill="#f1f5f9"/>
+<text x="38" y="456" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Наименование</text>
+<text x="192" y="456" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+<text x="38" y="481" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Код_производства</text>
+<text x="192" y="481" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+<rect x="31" y="489" width="382" height="25" fill="#f1f5f9"/>
+<text x="38" y="506" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Вид_позиции</text>
+<text x="192" y="506" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+</g>
+<g>
+<rect x="30" y="574" width="370" height="171" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#boxShadow)"/>
+<path d="M 30 574 h 370 a 9 9 0 0 1 9 9 v 29 h -370 z" fill="url(#entityGrad)"/>
+<text x="38" y="598" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">Расценки</text>
+<text x="38" y="629" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">ID_расценки</text>
+<text x="192" y="629" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="366" y="616" width="26" height="17" rx="8.5" fill="#fee2e2"/>
+<text x="379" y="629" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">PK</text>
+<rect x="31" y="637" width="368" height="25" fill="#f1f5f9"/>
+<text x="38" y="654" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_позиции</text>
+<text x="192" y="654" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="366" y="641" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="379" y="654" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<text x="38" y="679" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Дата_действия</text>
+<text x="192" y="679" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+<rect x="31" y="687" width="368" height="25" fill="#f1f5f9"/>
+<text x="38" y="704" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Валюта</text>
+<text x="192" y="704" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+<text x="38" y="729" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Цена_за_единицу</text>
+<text x="192" y="729" font-family="Consolas, monospace" font-size="10.5" fill="#475569">NUM</text>
+</g>
+<g>
+<rect x="30" y="774" width="384" height="221" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#boxShadow)"/>
+<path d="M 30 774 h 384 a 9 9 0 0 1 9 9 v 29 h -384 z" fill="url(#entityGrad)"/>
+<text x="38" y="798" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">Контрагенты</text>
+<text x="38" y="829" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">ID_контрагента</text>
+<text x="192" y="829" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="380" y="816" width="26" height="17" rx="8.5" fill="#fee2e2"/>
+<text x="393" y="829" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">PK</text>
+<rect x="31" y="837" width="382" height="25" fill="#f1f5f9"/>
+<text x="38" y="854" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">ИНН</text>
+<text x="192" y="854" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+<text x="38" y="879" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Наименование</text>
+<text x="192" y="879" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+<rect x="31" y="887" width="382" height="25" fill="#f1f5f9"/>
+<text x="38" y="904" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Роль_контрагента</text>
+<text x="192" y="904" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+<text x="38" y="929" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Адрес</text>
+<text x="192" y="929" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+<rect x="31" y="937" width="382" height="25" fill="#f1f5f9"/>
+<text x="38" y="954" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Телефон</text>
+<text x="192" y="954" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+<text x="38" y="979" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Код_источника</text>
+<text x="192" y="979" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+</g>
+<g>
+<rect x="648" y="78" width="408" height="221" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#boxShadow)"/>
+<path d="M 648 78 h 408 a 9 9 0 0 1 9 9 v 29 h -408 z" fill="url(#entityGrad)"/>
+<text x="656" y="102" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">Состав_изделия</text>
+<text x="656" y="133" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">ID_строки_спецификации</text>
+<text x="813" y="133" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1022" y="120" width="26" height="17" rx="8.5" fill="#fee2e2"/>
+<text x="1035" y="133" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">PK</text>
+<rect x="649" y="141" width="406" height="25" fill="#f1f5f9"/>
+<text x="656" y="158" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_изделия</text>
+<text x="813" y="158" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1022" y="145" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1035" y="158" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<text x="656" y="183" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_компонента</text>
+<text x="813" y="183" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1022" y="170" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1035" y="183" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<rect x="649" y="191" width="406" height="25" fill="#f1f5f9"/>
+<text x="656" y="208" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_единицы_измерения</text>
+<text x="813" y="208" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1022" y="195" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1035" y="208" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<text x="656" y="233" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Норма_времени</text>
+<text x="813" y="233" font-family="Consolas, monospace" font-size="10.5" fill="#475569">NUM</text>
+<rect x="649" y="241" width="406" height="25" fill="#f1f5f9"/>
+<text x="656" y="258" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Количество</text>
+<text x="813" y="258" font-family="Consolas, monospace" font-size="10.5" fill="#475569">NUM</text>
+<text x="656" y="283" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Вид_строки</text>
+<text x="813" y="283" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+</g>
+<g>
+<rect x="648" y="326" width="392" height="196" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#boxShadow)"/>
+<path d="M 648 326 h 392 a 9 9 0 0 1 9 9 v 29 h -392 z" fill="url(#entityGrad)"/>
+<text x="656" y="350" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">Заказ_покупателя</text>
+<text x="656" y="381" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">ID_заказа_покупателя</text>
+<text x="810" y="381" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1006" y="368" width="26" height="17" rx="8.5" fill="#fee2e2"/>
+<text x="1019" y="381" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">PK</text>
+<rect x="649" y="389" width="390" height="25" fill="#f1f5f9"/>
+<text x="656" y="406" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_исполнителя</text>
+<text x="810" y="406" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1006" y="393" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1019" y="406" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<text x="656" y="431" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_покупателя</text>
+<text x="810" y="431" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1006" y="418" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1019" y="431" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<rect x="649" y="439" width="390" height="25" fill="#f1f5f9"/>
+<text x="656" y="456" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Номер_документа</text>
+<text x="810" y="456" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+<text x="656" y="481" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Сумма_документа</text>
+<text x="810" y="481" font-family="Consolas, monospace" font-size="10.5" fill="#475569">NUM</text>
+<rect x="649" y="489" width="390" height="25" fill="#f1f5f9"/>
+<text x="656" y="506" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Дата_документа</text>
+<text x="810" y="506" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+</g>
+<g>
+<rect x="648" y="574" width="404" height="221" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#boxShadow)"/>
+<path d="M 648 574 h 404 a 9 9 0 0 1 9 9 v 29 h -404 z" fill="url(#entityGrad)"/>
+<text x="656" y="598" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">Заказ_на_производство</text>
+<text x="656" y="629" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">ID_заказа_на_производство</text>
+<text x="834" y="629" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1018" y="616" width="26" height="17" rx="8.5" fill="#fee2e2"/>
+<text x="1031" y="629" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">PK</text>
+<rect x="649" y="637" width="402" height="25" fill="#f1f5f9"/>
+<text x="656" y="654" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_изделия</text>
+<text x="834" y="654" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1018" y="641" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1031" y="654" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<text x="656" y="679" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_единицы_измерения</text>
+<text x="834" y="679" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1018" y="666" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1031" y="679" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<rect x="649" y="687" width="402" height="25" fill="#f1f5f9"/>
+<text x="656" y="704" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Дата_начала</text>
+<text x="834" y="704" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+<text x="656" y="729" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Номер_документа</text>
+<text x="834" y="729" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+<rect x="649" y="737" width="402" height="25" fill="#f1f5f9"/>
+<text x="656" y="754" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Количество</text>
+<text x="834" y="754" font-family="Consolas, monospace" font-size="10.5" fill="#475569">NUM</text>
+<text x="656" y="779" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Подразделение</text>
+<text x="834" y="779" font-family="Consolas, monospace" font-size="10.5" fill="#475569">STR</text>
+</g>
+<g>
+<rect x="1236" y="78" width="372" height="171" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#boxShadow)"/>
+<path d="M 1236 78 h 372 a 9 9 0 0 1 9 9 v 29 h -372 z" fill="url(#entityGrad)"/>
+<text x="1244" y="102" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">Расход_материалов</text>
+<text x="1244" y="133" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">ID_строки_расхода</text>
+<text x="1422" y="133" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1574" y="120" width="26" height="17" rx="8.5" fill="#fee2e2"/>
+<text x="1587" y="133" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">PK</text>
+<rect x="1237" y="141" width="370" height="25" fill="#f1f5f9"/>
+<text x="1244" y="158" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_заказа_на_производство</text>
+<text x="1422" y="158" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1574" y="145" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1587" y="158" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<text x="1244" y="183" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_позиции</text>
+<text x="1422" y="183" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1574" y="170" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1587" y="183" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<rect x="1237" y="191" width="370" height="25" fill="#f1f5f9"/>
+<text x="1244" y="208" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_единицы_измерения</text>
+<text x="1422" y="208" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1574" y="195" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1587" y="208" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<text x="1244" y="233" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Количество</text>
+<text x="1422" y="233" font-family="Consolas, monospace" font-size="10.5" fill="#475569">NUM</text>
+</g>
+<g>
+<rect x="1236" y="326" width="372" height="171" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#boxShadow)"/>
+<path d="M 1236 326 h 372 a 9 9 0 0 1 9 9 v 29 h -372 z" fill="url(#entityGrad)"/>
+<text x="1244" y="350" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">Технологические_операции</text>
+<text x="1244" y="381" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">ID_строки_операции</text>
+<text x="1422" y="381" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1574" y="368" width="26" height="17" rx="8.5" fill="#fee2e2"/>
+<text x="1587" y="381" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">PK</text>
+<rect x="1237" y="389" width="370" height="25" fill="#f1f5f9"/>
+<text x="1244" y="406" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_заказа_на_производство</text>
+<text x="1422" y="406" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1574" y="393" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1587" y="406" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<text x="1244" y="431" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_операции</text>
+<text x="1422" y="431" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1574" y="418" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1587" y="431" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<rect x="1237" y="439" width="370" height="25" fill="#f1f5f9"/>
+<text x="1244" y="456" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_единицы_измерения</text>
+<text x="1422" y="456" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1574" y="443" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1587" y="456" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<text x="1244" y="481" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Количество</text>
+<text x="1422" y="481" font-family="Consolas, monospace" font-size="10.5" fill="#475569">NUM</text>
+</g>
+<g>
+<rect x="1236" y="574" width="388" height="221" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" filter="url(#boxShadow)"/>
+<path d="M 1236 574 h 388 a 9 9 0 0 1 9 9 v 29 h -388 z" fill="url(#entityGrad)"/>
+<text x="1244" y="598" font-family="Segoe UI, Arial" font-size="12.5" font-weight="700" fill="#ffffff">Строка_заказа_покупателя</text>
+<text x="1244" y="629" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">ID_строки_заказа</text>
+<text x="1398" y="629" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1590" y="616" width="26" height="17" rx="8.5" fill="#fee2e2"/>
+<text x="1603" y="629" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">PK</text>
+<rect x="1237" y="637" width="386" height="25" fill="#f1f5f9"/>
+<text x="1244" y="654" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_заказа_покупателя</text>
+<text x="1398" y="654" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1590" y="641" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1603" y="654" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<text x="1244" y="679" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">ID_позиции</text>
+<text x="1398" y="679" font-family="Consolas, monospace" font-size="10.5" fill="#475569">INT</text>
+<rect x="1590" y="666" width="26" height="17" rx="8.5" fill="#d1fae5"/>
+<text x="1603" y="679" font-family="Segoe UI, Arial" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">FK</text>
+<rect x="1237" y="687" width="386" height="25" fill="#f1f5f9"/>
+<text x="1244" y="704" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Сумма_скидки</text>
+<text x="1398" y="704" font-family="Consolas, monospace" font-size="10.5" fill="#475569">NUM</text>
+<text x="1244" y="729" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Цена_за_единицу</text>
+<text x="1398" y="729" font-family="Consolas, monospace" font-size="10.5" fill="#475569">NUM</text>
+<rect x="1237" y="737" width="386" height="25" fill="#f1f5f9"/>
+<text x="1244" y="754" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Сумма_строки</text>
+<text x="1398" y="754" font-family="Consolas, monospace" font-size="10.5" fill="#475569">NUM</text>
+<text x="1244" y="779" font-family="Consolas, monospace" font-size="11.5" font-weight="400" fill="#0f172a">Количество</text>
+<text x="1398" y="779" font-family="Consolas, monospace" font-size="10.5" fill="#475569">NUM</text>
+</g>
+<circle cx="386" cy="128" r="3.2" fill="#94a3b8"/>
+<circle cx="414" cy="401" r="3.2" fill="#94a3b8"/>
+<rect x="414" y="116" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="417" y="128" font-family="Segoe UI, Arial" font-size="10" fill="#94a3b8">1:М</text>
+<circle cx="386" cy="153" r="3.2" fill="#94a3b8"/>
+<circle cx="648" cy="203" r="3.2" fill="#94a3b8"/>
+<rect x="423" y="141" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="426" y="153" font-family="Segoe UI, Arial" font-size="10" fill="#94a3b8">1:М</text>
+<circle cx="414" cy="451" r="3.2" fill="#2563eb"/>
+<circle cx="400" cy="649" r="3.2" fill="#2563eb"/>
+<rect x="446" y="439" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="449" y="451" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:М</text>
+<circle cx="414" cy="376" r="3.2" fill="#2563eb"/>
+<circle cx="648" cy="153" r="3.2" fill="#2563eb"/>
+<rect x="455" y="364" width="110" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="458" y="376" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:М (изделие)</text>
+<circle cx="414" cy="376" r="3.2" fill="#2563eb"/>
+<circle cx="648" cy="178" r="3.2" fill="#2563eb"/>
+<rect x="464" y="346" width="126" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="467" y="358" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:М (компонент)</text>
+<circle cx="414" cy="824" r="3.2" fill="#2563eb"/>
+<circle cx="648" cy="401" r="3.2" fill="#2563eb"/>
+<rect x="473" y="812" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="476" y="824" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:М</text>
+<circle cx="414" cy="824" r="3.2" fill="#2563eb"/>
+<circle cx="648" cy="426" r="3.2" fill="#2563eb"/>
+<rect x="482" y="794" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="485" y="806" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:М</text>
+<circle cx="1040" cy="376" r="3.2" fill="#2563eb"/>
+<circle cx="1236" cy="649" r="3.2" fill="#2563eb"/>
+<rect x="1056" y="364" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="1059" y="376" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:М</text>
+<circle cx="414" cy="376" r="3.2" fill="#2563eb"/>
+<circle cx="1236" cy="674" r="3.2" fill="#2563eb"/>
+<rect x="491" y="328" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="494" y="340" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:М</text>
+<circle cx="414" cy="376" r="3.2" fill="#2563eb"/>
+<circle cx="648" cy="649" r="3.2" fill="#2563eb"/>
+<rect x="500" y="310" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="503" y="322" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:М</text>
+<circle cx="414" cy="376" r="3.2" fill="#2563eb"/>
+<circle cx="1236" cy="178" r="3.2" fill="#2563eb"/>
+<rect x="509" y="292" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="512" y="304" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:М</text>
+<circle cx="414" cy="376" r="3.2" fill="#2563eb"/>
+<circle cx="1236" cy="426" r="3.2" fill="#2563eb"/>
+<rect x="518" y="274" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="521" y="286" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:М</text>
+<circle cx="1052" cy="624" r="3.2" fill="#2563eb"/>
+<circle cx="1236" cy="153" r="3.2" fill="#2563eb"/>
+<rect x="1071" y="612" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="1074" y="624" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:М</text>
+<circle cx="1052" cy="624" r="3.2" fill="#2563eb"/>
+<circle cx="1236" cy="401" r="3.2" fill="#2563eb"/>
+<rect x="1080" y="594" width="30" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="1083" y="606" font-family="Segoe UI, Arial" font-size="10" fill="#2563eb">1:М</text>
+<circle cx="30" cy="128" r="3.2" fill="#94a3b8"/>
+<circle cx="648" cy="674" r="3.2" fill="#94a3b8"/>
+<circle cx="30" cy="153" r="3.2" fill="#94a3b8"/>
+<circle cx="1236" cy="203" r="3.2" fill="#94a3b8"/>
+<circle cx="30" cy="153" r="3.2" fill="#94a3b8"/>
+<circle cx="1236" cy="451" r="3.2" fill="#94a3b8"/>
+</svg>
+</body></html>
