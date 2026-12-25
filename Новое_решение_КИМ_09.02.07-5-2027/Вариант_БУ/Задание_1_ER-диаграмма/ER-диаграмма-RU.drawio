@@ -1,0 +1,189 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-25T09:52:09.000Z" agent="make_drawio.py" version="24.7.5" type="device">
+  <diagram id="task1-er" name="ER-diagram">
+    <mxGraphModel dx="1660" dy="1080" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1660" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ent_meas" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;div style=&quot;height:38px;box-sizing:border-box;text-align:center;font-weight:700;font-size:12px;padding:10px 4px;border-bottom:1px solid #000000&quot;&gt;Единицы_измерения&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_единицы_измерения · INT &lt;b&gt;PK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Наименование · STR&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;verticalAlign=top;align=left;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;overflow=hidden;fontFamily=Arial;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="30" y="78" width="356" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_nom" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;div style=&quot;height:38px;box-sizing:border-box;text-align:center;font-weight:700;font-size:12px;padding:10px 4px;border-bottom:1px solid #000000&quot;&gt;Номенклатура&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_позиции · INT &lt;b&gt;PK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_единицы_измерения · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Артикул · STR&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Наименование · STR&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Код_производства · STR&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Вид_позиции · STR&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;verticalAlign=top;align=left;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;overflow=hidden;fontFamily=Arial;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="30" y="326" width="384" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_price" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;div style=&quot;height:38px;box-sizing:border-box;text-align:center;font-weight:700;font-size:12px;padding:10px 4px;border-bottom:1px solid #000000&quot;&gt;Расценки&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_расценки · INT &lt;b&gt;PK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_позиции · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Дата_действия · STR&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Валюта · STR&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Цена_за_единицу · NUM&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;verticalAlign=top;align=left;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;overflow=hidden;fontFamily=Arial;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="30" y="574" width="370" height="163" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_comp" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;div style=&quot;height:38px;box-sizing:border-box;text-align:center;font-weight:700;font-size:12px;padding:10px 4px;border-bottom:1px solid #000000&quot;&gt;Состав_изделия&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_строки_спецификации · INT &lt;b&gt;PK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_изделия · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_компонента · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_единицы_измерения · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Норма_времени · NUM&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Количество · NUM&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Вид_строки · STR&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;verticalAlign=top;align=left;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;overflow=hidden;fontFamily=Arial;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="648" y="78" width="408" height="213" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_partner" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;div style=&quot;height:38px;box-sizing:border-box;text-align:center;font-weight:700;font-size:12px;padding:10px 4px;border-bottom:1px solid #000000&quot;&gt;Контрагенты&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_контрагента · INT &lt;b&gt;PK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ИНН · STR&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Наименование · STR&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Роль_контрагента · STR&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Адрес · STR&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Телефон · STR&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Код_источника · STR&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;verticalAlign=top;align=left;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;overflow=hidden;fontFamily=Arial;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="30" y="774" width="384" height="213" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_buyer" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;div style=&quot;height:38px;box-sizing:border-box;text-align:center;font-weight:700;font-size:12px;padding:10px 4px;border-bottom:1px solid #000000&quot;&gt;Заказ_покупателя&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_заказа_покупателя · INT &lt;b&gt;PK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_исполнителя · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_покупателя · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Номер_документа · STR&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Сумма_документа · NUM&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Дата_документа · STR&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;verticalAlign=top;align=left;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;overflow=hidden;fontFamily=Arial;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="648" y="326" width="392" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_work" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;div style=&quot;height:38px;box-sizing:border-box;text-align:center;font-weight:700;font-size:12px;padding:10px 4px;border-bottom:1px solid #000000&quot;&gt;Заказ_на_производство&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_заказа_на_производство · INT &lt;b&gt;PK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_изделия · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_единицы_измерения · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Дата_начала · STR&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Номер_документа · STR&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Количество · NUM&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Подразделение · STR&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;verticalAlign=top;align=left;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;overflow=hidden;fontFamily=Arial;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="648" y="574" width="404" height="213" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_mat" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;div style=&quot;height:38px;box-sizing:border-box;text-align:center;font-weight:700;font-size:12px;padding:10px 4px;border-bottom:1px solid #000000&quot;&gt;Расход_материалов&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_строки_расхода · INT &lt;b&gt;PK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_заказа_на_производство · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_позиции · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_единицы_измерения · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Количество · NUM&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;verticalAlign=top;align=left;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;overflow=hidden;fontFamily=Arial;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1236" y="78" width="372" height="163" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_ops" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;div style=&quot;height:38px;box-sizing:border-box;text-align:center;font-weight:700;font-size:12px;padding:10px 4px;border-bottom:1px solid #000000&quot;&gt;Технологические_операции&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_строки_операции · INT &lt;b&gt;PK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_заказа_на_производство · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_операции · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_единицы_измерения · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Количество · NUM&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;verticalAlign=top;align=left;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;overflow=hidden;fontFamily=Arial;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1236" y="326" width="372" height="163" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_lines" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;div style=&quot;height:38px;box-sizing:border-box;text-align:center;font-weight:700;font-size:12px;padding:10px 4px;border-bottom:1px solid #000000&quot;&gt;Строка_заказа_покупателя&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_строки_заказа · INT &lt;b&gt;PK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_заказа_покупателя · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;ID_позиции · INT &lt;b&gt;FK&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Сумма_скидки · NUM&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Цена_за_единицу · NUM&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Сумма_строки · NUM&lt;/div&gt;&lt;div style=&quot;height:25px;box-sizing:border-box;padding:4px 6px&quot;&gt;Количество · NUM&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;verticalAlign=top;align=left;spacingLeft=0;spacingRight=0;spacingTop=0;spacingBottom=0;overflow=hidden;fontFamily=Arial;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="1236" y="574" width="388" height="213" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_0" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;dashed=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5682;entryX=1;entryY=0.3989;" parent="1" edge="1" source="ent_meas" target="ent_nom">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="448" y="128" />
+              <mxPoint x="448" y="401" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_1" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;dashed=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=1;exitY=0.8523;entryX=0;entryY=0.5869;" parent="1" edge="1" source="ent_meas" target="ent_comp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="466" y="153" />
+              <mxPoint x="466" y="203" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_2" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=1;exitY=0.6649;entryX=1;entryY=0.4601;" parent="1" edge="1" source="ent_nom" target="ent_price">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="484" y="451" />
+              <mxPoint x="484" y="649" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_3" value="1:М (изделие)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=1;exitY=0.266;entryX=0;entryY=0.3521;" parent="1" edge="1" source="ent_nom" target="ent_comp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="502" y="376" />
+              <mxPoint x="502" y="153" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_4" value="1:М (компонент)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=1;exitY=0.266;entryX=0;entryY=0.4695;" parent="1" edge="1" source="ent_nom" target="ent_comp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="376" />
+              <mxPoint x="520" y="178" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_5" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2347;entryX=0;entryY=0.3989;" parent="1" edge="1" source="ent_partner" target="ent_buyer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="538" y="824" />
+              <mxPoint x="538" y="401" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_6" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2347;entryX=0;entryY=0.5319;" parent="1" edge="1" source="ent_partner" target="ent_buyer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="556" y="824" />
+              <mxPoint x="556" y="426" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_7" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=1;exitY=0.266;entryX=0;entryY=0.3521;" parent="1" edge="1" source="ent_buyer" target="ent_lines">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1078" y="376" />
+              <mxPoint x="1078" y="649" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_8" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=1;exitY=0.266;entryX=0;entryY=0.4695;" parent="1" edge="1" source="ent_nom" target="ent_lines">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="574" y="376" />
+              <mxPoint x="574" y="1012" />
+              <mxPoint x="1132" y="1012" />
+              <mxPoint x="1132" y="674" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_9" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=1;exitY=0.266;entryX=0;entryY=0.3521;" parent="1" edge="1" source="ent_nom" target="ent_work">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="592" y="376" />
+              <mxPoint x="592" y="649" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_10" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=1;exitY=0.266;entryX=0;entryY=0.6135;" parent="1" edge="1" source="ent_nom" target="ent_mat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610" y="376" />
+              <mxPoint x="610" y="62" />
+              <mxPoint x="1150" y="62" />
+              <mxPoint x="1150" y="178" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_11" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=1;exitY=0.266;entryX=0;entryY=0.6135;" parent="1" edge="1" source="ent_nom" target="ent_ops">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="628" y="376" />
+              <mxPoint x="628" y="1040" />
+              <mxPoint x="1168" y="1040" />
+              <mxPoint x="1168" y="426" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_12" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2347;entryX=0;entryY=0.4601;" parent="1" edge="1" source="ent_work" target="ent_mat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1096" y="624" />
+              <mxPoint x="1096" y="153" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_13" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2347;entryX=0;entryY=0.4601;" parent="1" edge="1" source="ent_work" target="ent_ops">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1114" y="624" />
+              <mxPoint x="1114" y="401" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_14" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;dashed=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5682;entryX=0;entryY=0.4695;" parent="1" edge="1" source="ent_meas" target="ent_work">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="14" y="128" />
+              <mxPoint x="14" y="1028" />
+              <mxPoint x="610" y="1028" />
+              <mxPoint x="610" y="674" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_15" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;dashed=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0;exitY=0.8523;entryX=0;entryY=0.7669;" parent="1" edge="1" source="ent_meas" target="ent_mat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="22" y="153" />
+              <mxPoint x="22" y="1064" />
+              <mxPoint x="1186" y="1064" />
+              <mxPoint x="1186" y="203" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_16" value="1:М" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;endArrow=none;startArrow=none;strokeColor=#000000;dashed=1;fontFamily=Arial;fontSize=10;fontColor=#000000;labelBackgroundColor=#ffffff;exitX=0;exitY=0.8523;entryX=0;entryY=0.7669;" parent="1" edge="1" source="ent_meas" target="ent_ops">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="8" y="153" />
+              <mxPoint x="8" y="1052" />
+              <mxPoint x="1204" y="1052" />
+              <mxPoint x="1204" y="451" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
