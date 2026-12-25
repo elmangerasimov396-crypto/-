@@ -65,7 +65,10 @@ def build_model():
         else:
             attrs["vertex"] = "1"
         c = ET.SubElement(root, "mxCell", attrs)
-        geo_attrs = {"x": str(x), "y": str(y), "width": str(w), "height": str(h)} \
+        # as="geometry" обязателен: без него draw.io не читает геометрию
+        # вершин, и блоки таблиц не отрисовываются (видны только линии).
+        geo_attrs = {"x": str(x), "y": str(y), "width": str(w), "height": str(h),
+                     "as": "geometry"} \
             if x is not None else {"relative": "1", "as": "geometry"}
         geo = ET.SubElement(c, "mxGeometry", geo_attrs)
         if points:
